@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MARVEL GALAXY — Discover Your Marvel Identity</title>
+<meta name="description" content="آزمون ۲۰ سؤالی سرگرم‌کننده برای کشف شخصیت مارولی شما">
+<meta name="theme-color" content="#07080f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080f;--bg2:#0d1020;--red:#e62429;--blue:#2e7bff;--violet:#8a5cff;--txt:#f2f4fb;--mut:#a9aec8;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.14);--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;color:var(--txt);line-height:1.8;overflow-x:hidden;
+background:radial-gradient(1200px 700px at 85% -10%,rgba(230,36,41,.22),transparent 60%),radial-gradient(900px 600px at 0% 20%,rgba(46,123,255,.18),transparent 60%),radial-gradient(900px 700px at 50% 120%,rgba(138,92,255,.2),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #7fb2ff;outline-offset:3px;border-radius:10px}
+[hidden]{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,40px);background:linear-gradient(180deg,rgba(7,8,15,.92),rgba(7,8,15,.55));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.18em;font-size:clamp(15px,3.4vw,20px);direction:ltr;background:none;border:0;padding:4px}
+.logo b{background:linear-gradient(90deg,#ff4b50,#8a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo svg{width:26px;height:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--glass);padding:10px 20px;border-radius:999px;font-weight:600;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:hover:not(:disabled){background:var(--glass2);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,#e62429,#a31b8f 60%,#4f46e5);border-color:transparent;box-shadow:0 10px 40px -10px rgba(230,36,41,.7);font-weight:800}
+.btn.primary:hover:not(:disabled){box-shadow:0 16px 50px -8px rgba(230,36,41,.9)}
+.btn.big{padding:16px 34px;font-size:1.15rem}
+.sm{padding:7px 14px;font-size:.9rem}
+main{position:relative;z-index:2}
+section.view{animation:enter .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* landing */
+.hero{position:relative;min-height:calc(100svh - 56px);display:grid;place-items:center;padding:40px 18px 60px;overflow:hidden;isolation:isolate;--mx:0;--my:0}
+.floaters{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fl{position:absolute;width:var(--w,170px);aspect-ratio:3/4;transform:translate3d(calc(var(--mx)*var(--d)*1px),calc(var(--my)*var(--d)*1px),0) rotate(var(--rot,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.fl .in{width:100%;height:100%;animation:bob var(--t,7s) ease-in-out infinite alternate;opacity:.72;filter:saturate(1.1)}
+.fl .pic{border-radius:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 0 1px var(--line)}
+@keyframes bob{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(7,8,15,.88) 18%,rgba(7,8,15,.45) 60%,rgba(7,8,15,.1));pointer-events:none}
+.hero-c{text-align:center;max-width:860px}
+.eyebrow{display:inline-block;padding:4px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:.85rem;letter-spacing:.25em;direction:ltr;background:var(--glass);margin-bottom:18px}
+.bigtitle{margin:0 0 6px;font-size:clamp(46px,12vw,118px);line-height:1;font-weight:900;letter-spacing:.06em;direction:ltr;text-shadow:0 0 60px rgba(230,36,41,.45)}
+.bigtitle span{background:linear-gradient(90deg,#ff5a5f,#e62429 35%,#8a5cff 80%,#2e7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{direction:ltr;letter-spacing:.35em;color:var(--mut);font-size:clamp(11px,2.6vw,15px);margin-bottom:30px}
+.hero h1{font-size:clamp(26px,5.5vw,48px);margin:10px 0;font-weight:800}
+.hero p.sub{color:#d3d7ea;font-size:clamp(15px,2.6vw,20px);max-width:640px;margin:0 auto 28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{padding:6px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:.92rem;color:#dfe3f5}
+.scan{position:relative;height:3px;max-width:420px;margin:30px auto 0;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.scan i{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,#ff4b50,#8a5cff,transparent);animation:scan 2.4s linear infinite}
+@keyframes scan{from{inset-inline-start:-30%}to{inset-inline-start:100%}}
+/* pictures */
+.pic{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#555) 85%,#000),#0b0d18 85%)}
+.pic .fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.22),transparent 55%)}
+.pic .fb b{font-size:clamp(28px,6vw,54px);letter-spacing:.06em;direction:ltr;font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.pic .fb span{font-size:.78rem;opacity:.85;direction:ltr}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .6s}
+.pic.ok img{opacity:1}
+.pic.ok .fb{opacity:0;transition:opacity .6s}
+/* quiz */
+.wrap{max-width:900px;margin:0 auto;padding:26px 16px 70px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{font-weight:800;font-size:1.05rem}
+.qcat{color:var(--mut);font-size:.9rem}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e62429,#8a5cff,#2e7bff);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(138,92,255,.7)}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);background:transparent;padding:0}
+.dot.done{background:#7fb2ff;border-color:#7fb2ff}.dot.cur{outline:2px solid #fff;outline-offset:2px}
+.dot:disabled{opacity:.35;cursor:not-allowed}
+.qcard{margin-top:18px;padding:clamp(18px,4vw,34px);border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.qtop{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.qav{flex:0 0 74px;height:92px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px -8px rgba(0,0,0,.8)}
+.qtext{font-size:clamp(18px,3.4vw,26px);font-weight:700;line-height:1.7;margin:0}
+.opts{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--glass);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;min-height:84px}
+.opt:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4);background:var(--glass2)}
+.opt .ltr{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-weight:800;font-size:.9rem}
+.opt[aria-checked=true]{border-color:#7fb2ff;background:linear-gradient(135deg,rgba(46,123,255,.28),rgba(138,92,255,.25));box-shadow:0 0 0 3px rgba(127,178,255,.25),0 16px 40px -16px rgba(46,123,255,.8)}
+.opt[aria-checked=true] .ltr{background:#7fb2ff;color:#07101f}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hint{color:var(--mut);font-size:.82rem;text-align:center;margin-top:14px}
+/* loading */
+.loading{min-height:75vh;display:grid;place-items:center;text-align:center;padding:30px}
+.dna{width:110px;height:110px;margin:0 auto 20px;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading h2{font-size:clamp(22px,5vw,34px);margin:0 0 6px}
+.lbar{width:min(420px,80vw);margin:22px auto 8px}
+.lstat{color:var(--mut);min-height:1.8em}
+/* result */
+.res{max-width:1100px;margin:0 auto;padding:26px 16px 70px}
+.kick{text-align:center;color:var(--mut);letter-spacing:.2em;font-size:.9rem}
+.hero-r{display:grid;gap:26px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:860px){.hero-r{grid-template-columns:380px 1fr;align-items:start}}
+.rimg{aspect-ratio:3/4;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -30px var(--c,#e62429),0 0 0 1px var(--line);max-width:420px;width:100%;margin-inline:auto}
+.rimg .pic{border-radius:28px}
+.rname{font-size:clamp(34px,6vw,60px);font-weight:900;margin:6px 0 0;line-height:1.2}
+.ren{direction:ltr;text-align:start;color:var(--mut);letter-spacing:.12em;font-size:1.05rem;margin:0 0 10px}
+.ptag{display:inline-block;padding:3px 14px;border-radius:99px;border:1px solid var(--c,#e62429);color:#fff;background:color-mix(in srgb,var(--c,#e62429) 28%,transparent);font-size:.88rem}
+.simrow{display:flex;gap:18px;align-items:center;margin:16px 0}
+.ring{position:relative;width:132px;height:132px;flex:0 0 132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:1.9rem}
+.simtxt b{font-size:1.15rem}
+.simtxt p{margin:2px 0;color:var(--mut);font-size:.9rem}
+.panel{padding:20px 22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel h3{margin:0 0 10px;font-size:1.15rem}
+.grid2{display:grid;gap:18px;grid-template-columns:1fr;margin-top:22px}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+.traits{display:flex;flex-wrap:wrap;gap:8px}
+.trait{padding:6px 14px;border-radius:99px;background:linear-gradient(135deg,rgba(230,36,41,.3),rgba(138,92,255,.3));border:1px solid var(--line);font-size:.92rem}
+ul.pl{margin:0;padding-inline-start:20px}
+ul.pl li{margin:5px 0}
+.why li{margin:10px 0;color:#dde1f3}
+.alt{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px}
+.altc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--glass);text-align:start;transition:transform .2s,background .2s}
+.altc:hover{transform:translateY(-3px);background:var(--glass2)}
+.altc .th{flex:0 0 62px;height:78px;border-radius:12px;overflow:hidden}
+.altc b{display:block}.altc small{color:var(--mut);direction:ltr;display:block;text-align:start}
+.altc .pc{color:#7fb2ff;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.disc{margin-top:26px;text-align:center;color:var(--mut);font-size:.82rem;max-width:720px;margin-inline:auto}
+.radarwrap svg{width:100%;height:auto;max-width:460px;display:block;margin:auto}
+.legend{display:flex;gap:18px;justify-content:center;font-size:.85rem;color:var(--mut);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.dimbars{display:grid;gap:6px;margin-top:10px}
+.db{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:.85rem}
+.db .tr{height:8px;border-radius:9px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.db .tr i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:9px;background:linear-gradient(90deg,#e62429,#8a5cff)}
+/* modal & gallery */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(4,5,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-y:auto;padding:16px;animation:enter .35s}
+.modal.top{z-index:70}
+.mbox{max-width:1100px;margin:20px auto;border-radius:28px;border:1px solid var(--line);background:linear-gradient(170deg,#12162a,#0a0c18);padding:clamp(16px,3vw,30px);position:relative;box-shadow:0 40px 120px -20px #000}
+.mbox.narrow{max-width:760px}
+.x{position:absolute;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:1.3rem;line-height:1;z-index:2}
+.gtools{display:flex;gap:10px;flex-wrap:wrap;margin:46px 0 14px;align-items:center}
+.gtools input,.gtools select{background:var(--glass);border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:99px;font:inherit;min-width:0}
+.gtools input{flex:1 1 220px}
+.gtools select option{color:#111}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fchip{padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:var(--glass)}
+.fchip[aria-pressed=true]{background:linear-gradient(135deg,#e62429,#8a5cff);border-color:transparent}
+.ggrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media(min-width:700px){.ggrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.gcard{padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--glass);text-align:start;transition:transform .25s,box-shadow .25s}
+.gcard:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 24px 50px -20px var(--c)}
+.gcard .im{aspect-ratio:3/4}
+.gcard .im .pic{border-radius:0}
+.gcard .tx{padding:10px 12px}
+.gcard b{display:block;line-height:1.4}
+.gcard small{display:block;color:var(--mut);direction:ltr;text-align:start}
+.gcard em{font-style:normal;font-size:.75rem;color:#7fb2ff}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.dgrid{display:grid;gap:20px;grid-template-columns:1fr;margin-top:30px}
+@media(min-width:700px){.dgrid{grid-template-columns:240px 1fr}}
+.dimg{aspect-ratio:3/4;border-radius:20px;overflow:hidden;max-width:300px;margin-inline:auto;width:100%}
+.dimg .pic{border-radius:20px}
+#toast{position:fixed;bottom:22px;inset-inline:0;margin-inline:auto;width:max-content;max-width:92vw;z-index:100;padding:12px 22px;border-radius:99px;background:#1b2038;border:1px solid var(--line);box-shadow:0 12px 40px #000;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+footer{position:relative;z-index:2;text-align:center;color:var(--mut);font-size:.78rem;padding:26px 16px 40px;max-width:820px;margin:auto}
+@media(max-width:700px){.fl:nth-child(n+6){display:none}.fl{--w:120px}.ring{width:110px;height:110px;flex-basis:110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#fx{display:none}}
+
+/* MARVEL GALAXY account + social layer */
+.mg-overlay{position:fixed;inset:0;z-index:120;background:rgba(3,5,12,.88);backdrop-filter:blur(12px);overflow:auto;padding:16px;display:grid;place-items:start center}
+.mg-shell{width:min(100%,1050px);margin:24px auto;background:linear-gradient(145deg,#101523,#090b13);border:1px solid rgba(255,255,255,.16);border-radius:24px;box-shadow:0 25px 100px #000;padding:clamp(16px,3vw,30px);position:relative}
+.mg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.mg-brand{font-size:clamp(20px,4vw,30px);font-weight:900;direction:ltr;letter-spacing:.06em}.mg-brand span{color:#ff3038}
+.mg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.mg-tab{border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:9px 14px}.mg-tab[aria-selected=true]{background:#e6242926;border-color:#e62429}
+.mg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mg-field{display:grid;gap:5px}.mg-field input,.mg-field textarea,.mg-field select,.mg-chat-input{width:100%;border:1px solid #ffffff25;background:#080b14;color:#fff;border-radius:12px;padding:11px 12px;font:inherit;min-width:0}.mg-field textarea{min-height:84px;resize:vertical}.mg-card{background:#ffffff07;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.mg-profile{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}.mg-avatar{width:112px;height:112px;border-radius:18px;object-fit:cover;background:#151a2a;border:1px solid var(--line)}.mg-badge{display:inline-block;border:1px solid #e6242966;background:#e624291c;padding:3px 9px;border-radius:999px;font-size:.82rem;margin:2px}.mg-messages{height:min(42vh,370px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:12px;background:#070a12}.mg-msg{padding:9px 12px;margin:8px 0;border-radius:14px;background:#20263a;max-width:88%;overflow-wrap:anywhere}.mg-msg.mine{margin-inline-start:auto;background:#55202b}.mg-msg small{display:block;color:#b8bfd4;font-size:.75rem}.mg-chatrow{display:flex;gap:8px;margin-top:10px}.mg-chatrow input{flex:1}.mg-user{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--line)}.mg-muted{color:var(--mut);font-size:.88rem}.mg-danger{color:#ffb4b4}.mg-pill{font-size:.75rem;color:#b7c4e9}.mg-result-extra{margin:14px 0;padding:16px;border:1px solid #e6242966;border-radius:18px;background:linear-gradient(120deg,#e6242917,#2e7bff13)}
+@media(max-width:650px){.mg-grid{grid-template-columns:1fr}.mg-profile{grid-template-columns:1fr}.mg-avatar{width:90px;height:90px}.mg-overlay{padding:8px}.mg-shell{margin:6px auto;border-radius:18px}.mg-head{align-items:flex-start}}
+
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <button class="logo" id="logoBtn" aria-label="MARVEL GALAXY — صفحه اصلی">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 2c0 8 14 8 14 14S9 24 9 30M23 2c0 8-14 8-14 14s14 8 14 14" stroke="url(#g1)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 8h10M10 16h12M11 24h10" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ff4b50"/><stop offset="1" stop-color="#2e7bff"/></linearGradient></defs></svg>
+    <span>MARVEL <b>GALAXY</b></span>
+  </button>
+  <div style="display:flex;gap:8px;align-items:center"><button class="btn sm" id="profileOpen">پروفایل و چت</button><button class="btn sm" id="openGallery">شخصیت‌ها</button></div>
+</header>
+
+<main>
+<!-- Landing -->
+<section id="landing" class="view">
+  <div class="hero" id="hero">
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
+    <div class="hero-c">
+      <span class="eyebrow">DISCOVER YOUR MARVEL IDENTITY</span>
+      <div class="bigtitle" aria-label="MARVEL GALAXY">MARVEL <span>GALAXY</span></div>
+      <div class="tag">— SCAN · ANALYZE · REVEAL —</div>
+      <h1>قهرمان درون تو کیست؟</h1>
+      <p class="sub">۲۰ سؤال. یک هویت. یک شخصیت از دنیای مارول که بیشتر از همه به تو شباهت دارد.</p>
+      <div class="cta">
+        <button class="btn primary big" id="startBtn">کشف هویت مارولی من</button>
+        <button class="btn big" id="galleryBtn2">شخصیت‌های سینمایی</button><button class="btn big" id="profileOpenHero">ساخت پروفایل / چت روم</button>
+      </div>
+      <div class="chips"><span class="chip" id="chipQ"></span><span class="chip">⏱ حدود ۵ دقیقه</span><span class="chip" id="chipC"></span></div>
+      <div class="scan" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section id="quiz" class="view" hidden>
+  <div class="wrap">
+    <div class="qhead"><span class="qnum" id="qNum"></span><span class="qcat" id="qCat"></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="20" id="pbar"><i id="pfill"></i></div>
+    <div class="dots" id="dots"></div>
+    <div class="qcard">
+      <div class="qtop"><div class="qav" id="qAv" aria-hidden="true"></div><h2 class="qtext" id="qText" tabindex="-1"></h2></div>
+      <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+      <div class="qnav">
+        <button class="btn" id="prevBtn">→ سؤال قبل</button>
+        <button class="btn primary" id="nextBtn">سؤال بعد ←</button>
+        <button class="btn primary" id="finishBtn" hidden>تحلیل هویت مارولی من</button>
+      </div>
+      <p class="hint">برای انتخاب می‌توانی از کلیدهای ۱ تا ۴ و برای حرکت از کلیدهای جهت‌دار استفاده کنی.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Loading -->
+<section id="loading" class="view" hidden>
+  <div class="loading"><div>
+    <svg class="dna" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 2c0 8 14 8 14 14S9 24 9 30M23 2c0 8-14 8-14 14s14 8 14 14" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/><path d="M11 8h10M10 16h12M11 24h10" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ff4b50"/><stop offset=".5" stop-color="#8a5cff"/><stop offset="1" stop-color="#2e7bff"/></linearGradient></defs></svg>
+    <h2>در حال تحلیل هویت مارولی تو...</h2>
+    <div class="bar lbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="lbarA"><i id="lfill"></i></div>
+    <div class="lstat" id="lstat" aria-live="polite"></div>
+  </div></div>
+</section>
+
+<!-- Result -->
+<section id="result" class="view" hidden><div class="res" id="resBody"></div></section>
+</main>
+
+<footer>
+  MARVEL GALAXY یک پروژه غیررسمی و طرفدارمحور برای سرگرمی است و به Marvel / Disney وابسته نیست. نام و تصویر شخصیت‌ها متعلق به صاحبان اصلی آن‌هاست. نتیجه، تشخیص روان‌شناختی یا آزمون علمی معتبر نیست؛ فقط یک تحلیل شخصیتی سرگرم‌کننده بر اساس یک مدل طراحی‌شده است. پاسخ‌های تو فقط در مرورگر خودت پردازش می‌شود و به هیچ سروری ارسال نمی‌شود.
+  تصاویر در زمان اجرا از صفحات مربوط به نسخه‌های سینمایی شخصیت‌ها بارگذاری می‌شوند؛ ممکن است برخی تصاویر بسته به منبع یا اینترنت در دسترس نباشند. حساب‌ها و گفتگوها در این نسخه محلی هستند و آنلاین نیستند.
+</footer>
+
+<!-- Gallery modal -->
+<div class="modal" id="gallery" hidden role="dialog" aria-modal="true" aria-label="گالری شخصیت‌ها">
+  <div class="mbox">
+    <button class="x" data-close aria-label="بستن">×</button>
+    <h2 style="margin:6px 0 0">گالری شخصیت‌ها</h2>
+    <div class="gtools">
+      <input type="search" id="gSearch" placeholder="جست‌وجو (فارسی یا English)…" aria-label="جست‌وجو">
+      <select id="gSort" aria-label="مرتب‌سازی"><option value="fa">مرتب‌سازی: نام فارسی</option><option value="en">مرتب‌سازی: نام انگلیسی</option></select>
+    </div>
+    <div class="fchips" id="gChips"></div>
+    <div class="ggrid" id="gGrid"></div>
+    <p class="hint">گروه‌بندی‌ها ساده‌شده‌اند و برای راحتی فیلتر کردن استفاده می‌شوند.</p>
+  </div>
+</div>
+<div class="modal top" id="detail" hidden role="dialog" aria-modal="true" aria-label="جزئیات شخصیت"><div class="mbox narrow" id="detailBox"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ======================= ENGINE: data + algorithm ======================= -->
+<script id="engine">
+"use strict";
+/* ابعاد شخصیتی (۱۲ بُعد) */
+const DIMS=['AN','CR','CO','EM','LE','LO','IN','HU','EC','ET','AM','ST'];
+const DIM_FA={AN:'هوش تحلیلی',CR:'خلاقیت',CO:'شجاعت',EM:'همدلی',LE:'رهبری',LO:'وفاداری',IN:'استقلال',HU:'شوخ‌طبعی',EC:'کنترل هیجانات',ET:'اخلاق‌مداری',AM:'جاه‌طلبی',ST:'استراتژی'};
+/* وزن اهمیت هر بُعد در فاصله اقلیدسی وزن‌دار */
+const W={AN:1,CR:.9,CO:1.1,EM:1.1,LE:1,LO:.9,IN:.9,HU:.7,EC:.9,ET:1.1,AM:.8,ST:.9};
+
+/* اگر خواستی تصویر خاصی را جایگزین کنی: IMAGE_OVERRIDES.ironman='https://...jpg' */
+const IMAGE_OVERRIDES={};
+
+const GROUPS={Avengers:'Avengers / اونجرز',XMen:'X-Men / ایکس‌من',Guardians:'Guardians of the Galaxy',Thunderbolts:'Thunderbolts / تاندربولتس',FantasticFour:'Fantastic Four / چهار شگفت‌انگیز',Defenders:'Defenders / دیفندرز',Other:'مستقل / سایر'};
+const CHARS=[];
+/* پروفایل: AN CR CO EM LE LO IN HU EC ET AM ST — مقیاس ۰ تا ۱۰ */
+function C(id,fa,en,title,group,color,wiki,alt,p,traits,pros,cons,intro){
+  CHARS.push({id,fa,en,title,group,color,wiki,alt,p:Object.fromEntries(DIMS.map((d,i)=>[d,p[i]])),traits,pros,cons,intro});
+}
+C('ironman','آیرون من — تونی استارک','Iron Man — Tony Stark','نابغه، میلیاردر، مخترع','Avengers','#d62828','Iron_Man','Iron_Man_(Marvel_Cinematic_Universe)',[10,10,7,5,7,7,8,9,5,6,9,8],['نبوغ فناورانه','زبان تیز','اعتمادبه‌نفس بالا'],['ذهنی خلاق و حل‌کننده مسئله','توانایی تبدیل ایده به واقعیت'],['غرور و کنترل‌گری','سختی در تقسیم مسئولیت'],'مخترعی که برای هر مشکل یک نمونه اولیه دارد و خودش را بزرگ‌ترین پروژه‌اش می‌داند.');
+C('cap','کاپیتان آمریکا — استیو راجرز','Captain America — Steve Rogers','سرباز اخلاق‌مدار و رهبر الهام‌بخش','Avengers','#1d4ed8','Captain_America','Steve_Rogers_(Marvel_Cinematic_Universe)',[6,4,10,8,10,10,4,3,9,10,5,8],['اصول‌گرایی','رهبری از جلو','وفاداری عمیق'],['اعتماد و احترام تیم','ایستادگی در برابر ناحقی'],['سرسختی در موضع','دشواری در انعطاف با دنیای مدرن'],'کسی که حتی وقتی همه عقب می‌نشینند، همان‌جا می‌ایستد که درست می‌داند.');
+C('spider','مرد عنکبوتی — پیتر پارکر','Spider-Man — Peter Parker','قهرمان همسایگی، باهوش و دلسوز','Avengers','#c1121f','Spider-Man','Spider-Man_(Marvel_Cinematic_Universe)',[8,8,8,9,4,9,5,10,6,10,4,5],['مسئولیت‌پذیری','طنز در بحران','قلب بزرگ'],['همدلی با مردم عادی','سرعت و خلاقیت'],['فشار زیاد از بار مسئولیت','گاهی بداهه‌عمل کردن'],'جوانی که قدرتش را با وجدانش اندازه می‌گیرد و وسط خطر هم شوخی‌اش را گم نمی‌کند.');
+C('thor','ثور','Thor','خدای رعد و جنگجوی آسگارد','Avengers','#4361ee','Thor_(Marvel_Comics)','Thor_(Marvel_Cinematic_Universe)',[4,4,10,7,8,8,6,7,5,7,6,4],['قدرت خام','دل‌گرمی','سخاوت'],['شجاعت بی‌پروا','انرژی‌دادن به اطرافیان'],['تکیه زیاد بر قدرت','کم‌صبری در نقشه‌های طولانی'],'جنگجویی پرشور که هم در میدان نبرد و هم در سفره شاد و باسخاوت است.');
+C('loki','لوکی','Loki','خدای شیطنت و فریب','Other','#2d6a4f','Loki_(Marvel_Comics)','Loki_(Marvel_Cinematic_Universe)',[8,9,5,3,5,3,9,8,5,2,10,10],['فریبکاری هوشمندانه','جذابیت','جاه‌طلبی'],['استراتژی چندلایه','خلاقیت در بحران'],['دشواری در اعتمادسازی','تمایل به بازی با قوانین دیگران'],'استراتژیستی که همیشه یک کارت پنهان دارد و تماشاگر بودن را دوست دارد.');
+C('strange','دکتر استرنج','Doctor Strange','جادوگر برتر و جراح سابق','Other','#9d4edd','Doctor_Strange','Doctor_Strange_(Marvel_Cinematic_Universe)',[9,8,7,5,6,5,8,5,7,7,7,9],['تحلیل عمیق','انضباط ذهنی','نگاه چندبُعدی'],['برنامه‌ریزی در سناریوهای پیچیده','تمرکز بالا'],['غرور فکری','فاصله عاطفی'],'ذهنی که آینده را می‌سنجد و برای هر انتخاب سختی بهایش را حساب می‌کند.');
+C('natasha','بلک ویدو — ناتاشا رومانوف','Black Widow — Natasha Romanoff','جاسوس کاردان و کهنه‌کار','Avengers','#b5179e','Black_Widow_(Natasha_Romanoff)','Black_Widow_(Marvel_Cinematic_Universe)',[8,5,9,6,6,8,7,6,9,7,4,9],['خونسردی','مهارت عملیاتی','وفاداری پنهان'],['کنترل در بحران','خواندن آدم‌ها'],['زخم‌های گذشته','دشواری در نشان‌دادن احساسات'],'کسی که پشت آرامش و نگاه حساب‌شده‌اش، مسئولیتی عمیق نسبت به عزیزانش دارد.');
+C('hulk','هالک — بروس بنر','Hulk — Bruce Banner','دانشمند با قدرتی خارج از کنترل','Avengers','#2a9d8f','Hulk','Bruce_Banner_(Marvel_Cinematic_Universe)',[10,5,9,8,3,7,6,5,3,8,2,4],['نبوغ علمی','قدرت عظیم','مبارزه درونی'],['مهربانی پشت ظاهر خشن','هوش علمی استثنایی'],['مدیریت خشم','ترس از آسیب‌زدن به دیگران'],'دانشمندی صلح‌جو که با خشمی غول‌آسا در یک بدن زندگی می‌کند.');
+C('tchalla','بلک پنتر — تی‌چالا','Black Panther — T\'Challa','پادشاه واکاندا','Avengers','#3a0ca3','Black_Panther_(character)','T\'Challa_(Marvel_Cinematic_Universe)',[8,7,9,8,10,9,5,3,9,10,6,9],['وقار','تعادل سیاست و جنگ','مسئولیت ملی'],['رهبری متین','تصمیم‌های سنجیده'],['بار سنگین انتظارات','احتیاط زیاد'],'رهبری که قدرت را وظیفه می‌بیند و برای مردمش هم شمشیر دارد هم خرد.');
+C('wanda','اسکارلت ویچ — واندا ماکسیموف','Scarlet Witch — Wanda Maximoff','جادوگر قدرتمند و عمیقاً احساسی','Avengers','#c9184a','Scarlet_Witch','Wanda_Maximoff_(Marvel_Cinematic_Universe)',[5,7,8,9,4,7,7,2,3,6,5,3],['احساسات شدید','قدرت واقعیت‌ساز','عشق و فقدان'],['قدرت عاطفی زیاد','شجاعت فداکارانه'],['ناپایداری هیجانی','تصمیم‌های ناشی از غم'],'قدرتی که با احساساتش یکی است؛ هر چه عمیق‌تر حس کند، تأثیرش بزرگ‌تر می‌شود.');
+C('hawkeye','هاکای — کلینت بارتون','Hawkeye — Clint Barton','تیرانداز بی‌نقص','Avengers','#6d597a','Hawkeye_(Clint_Barton)','Clint_Barton_(Marvel_Cinematic_Universe)',[5,3,7,7,4,10,6,7,7,8,2,6],['دقت','تعهد خانوادگی','فروتنی'],['ثبات و قابل‌اعتماد بودن','تمرکز'],['کمتر دیده‌شدن','خستگی از نبردها'],'یک آدم معمولی در میان غول‌ها که با دقت و دلبستگی‌اش ثابت می‌کند کم نمی‌آورد.');
+C('carol','کاپیتان مارول — کارول دنورز','Captain Marvel — Carol Danvers','خلبان با قدرت کیهانی','Avengers','#e63946','Carol_Danvers','Captain_Marvel_(Marvel_Cinematic_Universe)',[5,4,10,6,8,7,8,5,7,8,6,5],['اعتمادبه‌نفس','عزم راسخ','قدرت زیاد'],['شجاعت و پایداری','افتادن و برخاستن'],['مستقیم‌بودن زیاد','کم‌صبری با بروکراسی'],'کسی که هر بار زمین بخورد دوباره بلندتر از قبل بلند می‌شود.');
+C('starlord','استار-لُرد — پیتر کویل','Star-Lord — Peter Quill','ماجراجوی کهکشانی و خوش‌مشرب','Guardians','#f77f00','Star-Lord','Peter_Quill_(Marvel_Cinematic_Universe)',[4,6,7,7,6,8,7,10,4,6,5,4],['خوش‌مشربی','جذابیت','وفاداری به تیم'],['روحیه‌بخشی','ایجاد خانواده از غریبه‌ها'],['تکانشی بودن','حساسیت عاطفی'],'ماجراجویی که با لبخند و بداهه، یک گروه نامتجانس را به خانواده تبدیل می‌کند.');
+C('gamora','گامورا','Gamora','مبارز خودساخته کهکشان','Guardians','#2a9d8f','Gamora','Gamora_(Marvel_Cinematic_Universe)',[6,3,9,5,5,7,9,2,8,7,5,7],['انضباط','استقلال','مهارت نبرد'],['تمرکز و صلابت','انتخاب مسیر خود'],['سختی در اعتماد','جدی‌بودن زیاد'],'مبارزی که گذشته‌اش را پشت سر گذاشته و حالا مسیر خودش را انتخاب می‌کند.');
+C('rocket','راکت','Rocket Raccoon','مهندس تندخو و نابغه','Guardians','#bc6c25','Rocket_Raccoon','Rocket_(Marvel_Cinematic_Universe)',[9,10,7,4,4,8,8,9,3,5,4,6],['نبوغ مهندسی','زبان تند','زخم‌های پنهان'],['ساخت هر چیزی از هیچ','وفاداری وقتی اعتماد کند'],['بدخلقی دفاعی','دیرباوری به دیگران'],'مهندسی که با طعنه از خودش محافظت می‌کند، اما برای خانواده‌اش هر کاری می‌کند.');
+C('groot','گروت','Groot','غول مهربان درختی','Guardians','#606c38','Groot','Groot_(Marvel_Cinematic_Universe)',[2,2,8,9,3,10,3,3,8,9,1,2],['مهربانی','وفاداری مطلق','سادگی'],['فداکاری بی‌چشم‌داشت','آرامش و حضور گرم'],['ابراز محدود','نقشه‌ریزی کم'],'موجودی ساده که با چند کلمه همه چیز را می‌گوید، چون وفاداری‌اش بی‌حرف است.');
+C('antman','ات-من — اسکات لنگ','Ant-Man — Scott Lang','دزد خوش‌قلب و پدر فداکار','Avengers','#e76f51','Ant-Man_(Scott_Lang)','Scott_Lang_(Marvel_Cinematic_Universe)',[7,8,6,8,3,8,6,9,7,8,3,4],['شوخ‌طبعی','خلاقیت عملی','پدرانه'],['بداهه‌گویی و حل مسئله','دلسوزی'],['کم‌تجربگی در رهبری','بی‌نظمی'],'مردی معمولی که با شوخی و خلاقیت، بزرگ‌ترین کارها را در کوچک‌ترین ابعاد انجام می‌دهد.');
+C('wasp','واسپ — هوپ ون‌دین','Wasp — Hope van Dyne','قهرمان سازمان‌یافته و کارآمد','Avengers','#ffb703','Wasp_(Marvel_Comics)','Hope_van_Dyne_(Marvel_Cinematic_Universe)',[8,7,8,7,6,8,6,6,8,8,5,7],['سازماندهی','چابکی','تعهد'],['تعادل مهارت و منطق','کارآمدی در تیم'],['سخت‌گیری بر خود','دیرپذیرفتن کمک'],'کارآمد و دقیق؛ کسی که برنامه می‌چیند و در عمل هم از همه چابک‌تر است.');
+C('falcon','فالکن — سم ویلسون','Falcon — Sam Wilson','پرنده همدل و رهبر آرام','Avengers','#264653','Falcon_(comics)','Sam_Wilson_(Marvel_Cinematic_Universe)',[5,4,8,8,7,9,5,7,8,9,4,6],['همدلی','ثبات عاطفی','اعتمادآفرینی'],['شنونده خوب بودن','متعادل و امیدبخش'],['اعتمادبه‌نفس پنهان','تحمل بار نمادین'],'کسی که پیش از شمشیر، گوش می‌دهد و بعد راهی انسانی را نشان می‌دهد.');
+C('bucky','وینتر سولجر — باکی بارنز','Winter Soldier — Bucky Barnes','سرباز سابق در پی بازسازی خود','Avengers','#495057','Bucky_Barnes','Bucky_Barnes_(Marvel_Cinematic_Universe)',[4,3,9,5,3,9,8,3,4,6,2,6],['وفاداری','پایداری','فاصله‌گیری'],['مهارت عملیاتی','وفاداری به دوستان قدیمی'],['بار گذشته','انزوای عاطفی'],'سربازی که با گذشته‌ای سنگین دست‌وپنجه نرم می‌کند و هنوز وفاداری‌اش را نگه داشته.');
+C('vision','ویژن','Vision','موجودی مصنوعی و فیلسوف','Avengers','#e9c46a','Vision_(Marvel_Comics)','Vision_(Marvel_Cinematic_Universe)',[10,5,6,8,5,7,5,4,10,10,3,8],['منطق خالص','آرامش','کنجکاوی انسانی'],['قضاوت بی‌طرف','آرامش در بحران'],['فاصله‌ی ذهنی با احساسات انسانی','بی‌پروایی نسبت به خود'],'ذهنی منطقی که یاد می‌گیرد انسانیت یعنی حس کردن، نه فقط محاسبه.');
+C('shuri','شوری','Shuri','نابغه فناوری واکاندا','Other','#7209b7','Shuri_(comics)','Shuri_(Marvel_Cinematic_Universe)',[10,10,6,7,5,8,7,9,6,8,6,6],['نبوغ نوآورانه','طنز','کنجکاوی'],['ساخت فناوری‌های خارق‌العاده','روحیه شاد'],['شتاب برخی تصمیم‌ها','فشار ناشی از انتظارات'],'مخترعی جوان که لابراتوار را زمین بازی می‌داند و هر روز چیزی تازه می‌سازد.');
+C('fury','نیک فیوری','Nick Fury','مدیر پشت‌پرده و استراتژیست','Other','#343a40','Nick_Fury','Nick_Fury_(Marvel_Cinematic_Universe)',[8,6,7,3,10,6,8,4,9,5,8,10],['برنامه‌ریزی بلندمدت','کنترل اطلاعات','واقع‌بینی'],['دید راهبردی گسترده','تحمل فشار'],['بی‌اعتمادی','تصمیم‌های بحث‌برانگیز'],'مدیری که همیشه چند قدم جلوتر است و برای هر سناریو یک طرح پشتیبان دارد.');
+C('daredevil','دردویل — مت مرداک','Daredevil — Matt Murdock','وکیل نابینا و نگهبان شهر','Other','#9d0208','Daredevil_(Marvel_Comics)','Daredevil_(Marvel_Cinematic_Universe)',[7,6,8,7,4,8,9,5,6,9,3,6],['حس عدالت','پشتکار','شخصیت دوگانه'],['تعهد به عدالت','مقاومت در سختی'],['تنهایی‌گزینی','درگیری با مرز قانون و اخلاق'],'مردی که روز با قانون و شب با مشت برای عدالت می‌جنگد.');
+C('wolverine','ولورین — لوگان','Wolverine — Logan','موتانت وحشی با درمان خودکار','XMen','#f4a261','Wolverine_(character)','Wolverine_(comics)',[4,3,10,5,5,8,10,6,4,6,3,3],['سرسختی','گوشه‌گیری','غریزه جنگی'],['پایداری فیزیکی و ذهنی','وفاداری وقتی تصمیم بگیرد'],['خشم و تکانش','سختی در نشان‌دادن محبت'],'گرگ تنهایی که با ظاهر خشن، قلبی دارد که فقط برای اندکی باز می‌شود.');
+C('deadpool','ددپول — وید ویلسون','Deadpool — Wade Wilson','مزدور بی‌پروا و بامزه','Other','#d00000','Deadpool','Deadpool_(character)',[4,8,9,4,2,5,10,10,3,3,3,3],['شوخ‌طبعی بی‌حد','بی‌پروایی','شکستن قواعد'],['خلاقیت آشوبگر','روحیه شکست‌ناپذیر'],['بی‌ملاحظگی','دشواری در جدی‌بودن'],'کسی که حتی وقتی دنیا در حال سقوط است، تماشاچیان را هم به شوخی می‌گیرد.');
+C('mystique','میستیک','Mystique','متغیرشکل و استراتژیست','XMen','#0077b6','Mystique_(comics)','Mystique',[6,9,7,3,5,6,10,7,7,2,7,8],['تغییر چهره','استقلال','نقشه‌های پنهان'],['انعطاف و بداهه','نفوذ'],['دشواری در اعتمادسازی','تفکر نتیجه‌گرا'],'استاد پنهان‌شدن در دید همه که هرگز دقیقاً همان چیزی نیست که فکر می‌کنی.');
+C('magneto','مگنیتو','Magneto','رهبر کاریزماتیک موتانت‌ها','XMen','#780000','Magneto_(Marvel_Comics)','Magneto',[8,6,8,4,9,6,8,2,8,4,9,9],['کاریزمای قدرتمند','هدف بزرگ','سخت‌گیری'],['رهبری و اقناع','برنامه‌ریزی بلندمدت'],['افراط در اهداف','بی‌اعتمادی به نظم موجود'],'رهبری که از دردهای گذشته نقشه‌ای برای آینده می‌سازد و برای آن کوتاه نمی‌آید.');
+C('xavier','پروفسور ایکس — چارلز اگزاویر','Professor X — Charles Xavier','ذهن‌خوان و معلم','XMen','#023e8a','Professor_X','Charles_Xavier',[10,6,5,9,9,7,4,4,8,8,6,10],['حکمت','همدلی ذهنی','آموزگاری'],['درک عمیق افراد','رهبری آرام و استراتژیک'],['ریسک تصمیم‌های جانبی','پنهان‌کاری گاه‌به‌گاه'],'معلمی که رؤیای همزیستی دارد و با ذهنی قوی به آن شکل می‌دهد.');
+C('jeangrey','جین گری','Jean Grey','موتانت با قدرت روانی عظیم','XMen','#e5383b','Jean_Grey','Jean_Grey_(comics)',[6,7,7,9,5,8,5,3,2,8,3,4],['قدرت روانی','دلسوزی','شدت احساس'],['همدلی بالا','قدرت فوق‌العاده'],['بی‌ثباتی هنگام فشار','بار قدرت'],'قلبی بزرگ با قدرتی بزرگ‌تر که تعادلش را بین این دو جست‌وجو می‌کند.');
+C('cyclops','سایکلاپس — اسکات سامرز','Cyclops — Scott Summers','رهبر منضبط ایکس‌من','XMen','#e63946','Cyclops_(Marvel_Comics)','Cyclops',[7,4,8,7,9,9,3,2,9,9,5,9],['انضباط','رهبری تیمی','مسئولیت'],['برنامه‌ریزی و فرماندهی','قابل‌اعتماد بودن'],['سخت‌گیری زیاد','انعطاف کم'],'فرماندهی که خودکنترلی را قانون زندگی می‌داند تا تیمش در امان بماند.');
+C('storm','استورم — اورورو مونرو','Storm — Ororo Munroe','فرمانروای طوفان','XMen','#48cae4','Storm_(Marvel_Comics)','Storm',[6,6,8,8,9,8,6,3,7,9,5,7],['وقار','مهربانی','قدرت طبیعی'],['رهبری باوقار','شجاعت و دلسوزی'],['احساسات شدید در لحظه','بار مسئولیت'],'مظهر تعادل میان آرامش و طوفان؛ همان‌قدر نرم که بتواند ببارد، همان‌قدر قوی که بتواند بکوبد.');
+C('nightcrawler','نایت‌کراولر — کورت واگنر','Nightcrawler — Kurt Wagner','موتانت خوش‌قلب و تله‌پورتر','XMen','#3a0ca3','Nightcrawler_(comics)','Nightcrawler',[5,6,8,9,4,8,5,8,8,10,2,4],['ایمان به خوبی','شوخ‌طبعی','مهربانی'],['خوش‌قلبی و امید','روحیه ماجراجو'],['حساسیت به قضاوت','برنامه‌ریزی کم'],'ظاهری عجیب با روحی مهربان و ایمانی بی‌پایان به خوبی آدم‌ها.');
+C('beast','بیست — هنک مک‌کوی','Beast — Hank McCoy','دانشمند موتانت با روحیه فرهیخته','XMen','#023e8a','Beast_(comics)','Beast_(Marvel_Comics)',[10,8,6,8,5,8,5,7,7,9,4,8],['دانش وسیع','شوخ‌طبعی فرهیخته','انسان‌دوستی'],['دانش و نوآوری','تعادل مهربانی و تفکر'],['افراط در تحلیل','تردید اخلاقی'],'دانشمندی که قلب مهربان دارد و اگر شده با نقل‌قول‌های ادبی، پیچیده‌ترین ماجرا را آرام می‌کند.');
+C('moonknight','مون نایت — مارک اسپکتور','Moon Knight — Marc Spector','قهرمان با هویت‌های چندگانه','Other','#adb5bd','Moon_Knight','Moon_Knight_(character)',[6,6,8,5,3,6,9,3,2,7,4,5],['شخصیت‌های چندگانه','شدت','انزوا'],['شجاعت و بقا','دید متفاوت به جهان'],['بی‌ثباتی ذهنی','مشکل در اعتماد'],'مردی که میان چند هویت زندگی می‌کند و در هر کدام دنبال عدالتی خودش است.');
+C('shangchi','شانگ-چی','Shang-Chi','استاد هنرهای رزمی','Other','#e09f3e','Shang-Chi','Shang-Chi_(character)',[5,5,8,7,5,8,6,4,8,9,3,5],['انضباط','فروتنی','ریشه‌های خانوادگی'],['تعادل قدرت و فروتنی','وفاداری'],['ترس از سرنوشت','کم‌اعتمادی به خود'],'جنگجوی فروتنی که مسیر خودش را از سایه‌ی میراث خانواده جدا می‌کند.');
+C('kamala','میس مارول — کمالا خان','Ms. Marvel — Kamala Khan','دختر نوجوان پرشور و خیال‌پرداز','Other','#d00000','Kamala_Khan','Ms._Marvel_(Kamala_Khan)',[5,9,7,9,4,9,4,8,5,10,4,3],['شور','خلاقیت','تعلق به جامعه'],['دلسوزی و خیال‌پردازی','وفاداری به خانواده و محله'],['ناپختگی در رهبری','فشار عدم اطمینان'],'نوجوانی که قهرمان را با عشق به جامعه و خیال‌پردازی ساخته است.');
+C('shehulk','شی-هالک — جنیفر والترز','She-Hulk — Jennifer Walters','وکیل قدرتمند و خوداتکا','Other','#2a9d8f','She-Hulk','She-Hulk_(Marvel_Cinematic_Universe)',[7,5,8,7,5,8,8,10,8,9,6,6],['اعتمادبه‌نفس','طنز','استدلال حقوقی'],['تعادل قدرت و کنترل','بیان آزاد'],['خسته‌کننده بودن توقعات','گاه اتکای زیاد به خود'],'وکیلی با شوخ‌طبعی تیز که قدرتش را خودش کنترل می‌کند.');
+C('blade','بلید','Blade','شکارچی خون‌آشام‌ها','Other','#212529','Blade_(comics)','Blade_(character)',[5,3,10,3,4,6,10,2,6,6,3,6],['شکارچی تنها','تمرکز','سرسختی'],['ثبات و تمرکز بر هدف','مهارت رزمی'],['فاصله‌گیری عاطفی','تنهایی‌گزینی'],'شکارچی‌ای که بین دو دنیا رها شده و راهش را بدون همراه ادامه می‌دهد.');
+C('ghostrider','گوست رایدر','Ghost Rider','انتقام‌جوی آتشین','Other','#f48c06','Ghost_Rider','Ghost_Rider_(Robbie_Reyes)',[3,3,10,5,2,5,9,3,2,6,2,2],['خشم مقدس','تنهایی','عدالت آتشین'],['شجاعت بی‌حد','عدالت‌خواهی شدید'],['تکانشی بودن','کنترل پایین'],'نیرویی که آتش عدالت را با خشم یکی کرده و به راحتی مهار نمی‌شود.');
+
+/* گسترش فهرست: چهره‌های اصلی MCU و نسخه‌های سینمایی؛ داده‌ای برای حساب‌ها از قبل ساخته نمی‌شود. */
+const EXTRA=[
+['sam','سم ویلسون — کاپیتان آمریکا','Captain America — Sam Wilson','رهبر الهام‌بخش و همدل','Avengers','#2864a5','Captain_America:_Brave_New_World','Sam_Wilson_(Marvel_Cinematic_Universe)',[6,5,8,9,9,9,5,6,9,10,5,8]],
+['hawkeye','هاکی — کلینت بارتون','Hawkeye — Clint Barton','تیرانداز دقیق و خانواده‌محور','Avengers','#6d597a','Hawkeye_(Clint_Barton)','Clint_Barton_(Marvel_Cinematic_Universe)',[7,5,8,7,6,10,5,5,9,9,3,8]],
+['war-machine','وار ماشین — جیمز رودز','War Machine — James Rhodes','سرباز حرفه‌ای و قابل‌اتکا','Avengers','#536878','War_Machine_(Marvel_Comics)','James_Rhodes_(Marvel_Cinematic_Universe)',[7,4,8,6,7,9,4,4,9,8,4,8]],
+['pepper','پپر پاتس','Pepper Potts','مدیر باهوش و ستون آرام تیم','Other','#c77dff','Pepper_Potts','Pepper_Potts_(Marvel_Cinematic_Universe)',[8,6,5,8,8,8,6,5,8,9,6,8]],
+['nick-fury','نیک فیوری','Nick Fury','معمار اتحاد قهرمانان','Avengers','#343a40','Nick_Fury','Nick_Fury_(Marvel_Cinematic_Universe)',[8,6,7,4,10,7,8,4,9,6,8,10]],
+['phil-coulson','فیل کولسن','Phil Coulson','عامل وفادار و الهام‌بخش','Other','#64748b','Phil_Coulson','Phil_Coulson_(Marvel_Cinematic_Universe)',[7,4,6,8,6,10,4,5,8,9,3,7]],
+['luis','لوئیس','Luis','دوست خوش‌صحبت و بداهه‌پرداز','Other','#d97706','Ant-Man_(film)','Ant-Man_(film)',[5,8,4,8,2,8,6,10,6,7,2,3]],
+['yelena','یلنا بلووا','Yelena Belova','جاسوس سرسخت با طنز خشک','Thunderbolts','#d8a657','Black_Widow_(2021_film)','Yelena_Belova_(Marvel_Cinematic_Universe)',[7,6,9,6,5,8,8,8,8,7,4,8]],
+['redguardian','رد گاردین — الکسی','Red Guardian — Alexei Shostakov','جنگجوی پرادعا و وفادار','Thunderbolts','#b91c1c','Black_Widow_(2021_film)','Alexei_Shostakov_(Marvel_Cinematic_Universe)',[4,4,9,7,5,8,5,8,5,6,4,4]],
+['taskmaster','تسک‌مستر','Taskmaster','مبارز تقلیدگر و تاکتیکی','Thunderbolts','#64748b','Black_Widow_(2021_film)','Taskmaster_(Marvel_Cinematic_Universe)',[8,5,8,3,4,5,8,2,8,5,4,9]],
+['ghost','گوست — آوا استار','Ghost — Ava Starr','بازمانده‌ای مستقل و محتاط','Thunderbolts','#94a3b8','Ant-Man_and_the_Wasp','Ava_Starr_(Marvel_Cinematic_Universe)',[7,5,7,5,3,5,9,3,5,6,3,6]],
+['usagent','یو‌اس ایجنت — جان واکر','U.S. Agent — John Walker','سرباز رقابت‌جو و مصمم','Thunderbolts','#b91c1c','The_Falcon_and_the_Winter_Soldier','John_Walker_(Marvel_Cinematic_Universe)',[5,3,9,4,6,6,5,3,4,5,8,6]],
+['bucky-thunder','باکی بارنز','Bucky Barnes','سرباز کهنه‌کار در مسیر رستگاری','Thunderbolts','#475569','Thunderbolts_(film)','Bucky_Barnes_(Marvel_Cinematic_Universe)',[5,4,9,6,5,9,8,4,6,7,3,7]],
+['sentry','سنتری — باب رینولدز','Sentry — Bob Reynolds','قدرتی عظیم با کشمکش درونی','Thunderbolts','#fbbf24','Thunderbolts_(film)','Sentry_(Marvel_Comics)',[6,5,9,7,3,6,5,3,3,6,4,4]],
+['namor','نامور','Namor','فرمانروای تالوکان و مستقل','Other','#0e7490','Black_Panther:_Wakanda_Forever','Namor_(Marvel_Cinematic_Universe)',[7,6,9,4,9,6,9,3,8,5,9,8]],
+['okoye','اوکویه','Okoye','فرمانده دورا میلاژه','Other','#be123c','Okoye_(character)','Okoye_(Marvel_Cinematic_Universe)',[7,4,9,6,8,9,4,3,9,10,4,8]],
+['mbaku','ام‌باکو','M\'Baku','جنگجوی بانفوذ و صریح','Other','#78716c','Black_Panther_(film)','M\'Baku_(Marvel_Cinematic_Universe)',[4,4,9,6,7,8,7,5,7,7,5,5]],
+['valkyrie','والکری','Valkyrie','جنگجوی مستقل و رهبر','Avengers','#7c3aed','Valkyrie_(Marvel_Comics)','Valkyrie_(Marvel_Cinematic_Universe)',[5,4,9,6,7,8,9,5,7,7,4,6]],
+['hela','هلا','Hela','فاتح جاه‌طلب آسگارد','Other','#166534','Hela_(character)','Hela_(Marvel_Cinematic_Universe)',[7,7,10,2,9,3,9,2,8,2,10,9]],
+['frigga','فریگا','Frigga','حکیم و محافظ خانواده','Other','#a78bfa','Frigga_(comics)','Frigga_(Marvel_Cinematic_Universe)',[8,6,6,9,7,10,4,4,8,9,3,8]],
+['heimdall','هایمدال','Heimdall','نگهبان هوشیار بیفراست','Other','#d97706','Heimdall_(character)','Heimdall_(Marvel_Cinematic_Universe)',[8,4,8,7,5,9,6,2,10,9,3,8]],
+['korg','کورگ','Korg','دوست صمیمی و آرام','Other','#64748b','Korg_(character)','Korg_(Marvel_Cinematic_Universe)',[3,4,7,8,3,9,4,8,8,8,2,3]],
+['mantis','مانتیس','Mantis','همدل و حساس به احساسات','Guardians','#86a66b','Mantis_(Marvel_Comics)','Mantis_(Marvel_Cinematic_Universe)',[4,6,5,10,2,8,3,7,7,8,2,3]],
+['nebula','نبیولا','Nebula','مبارزی مستقل و مقاوم','Guardians','#64748b','Nebula_(Marvel_Comics)','Nebula_(Marvel_Cinematic_Universe)',[7,4,9,5,4,7,9,3,7,6,4,7]],
+['drax','دراکس','Drax the Destroyer','جنگجوی صریح و وفادار','Guardians','#64748b','Drax_the_Destroyer','Drax_(Marvel_Cinematic_Universe)',[3,3,10,7,3,9,5,8,5,7,2,2]],
+['star-lord','استار لرد — پیتر کوئیل','Star-Lord — Peter Quill','رهبر بداهه‌پرداز و ماجراجو','Guardians','#7c3aed','Star-Lord','Peter_Quill_(Marvel_Cinematic_Universe)',[6,9,7,7,6,8,7,10,5,7,4,5]],
+['cosmo','کازمو','Cosmo','قهرمان وفادار کیهانی','Guardians','#d4a373','Guardians_of_the_Galaxy_Vol._3','Cosmo_(Marvel_Comics)',[4,4,7,9,3,10,3,7,7,9,1,3]],
+['adam-warlock','آدام وارلاک','Adam Warlock','جنگجوی کیهانی در حال رشد','Guardians','#eab308','Guardians_of_the_Galaxy_Vol._3','Adam_Warlock_(Marvel_Cinematic_Universe)',[5,5,9,5,4,6,7,3,5,6,5,5]],
+['yondu','یوندو','Yondu Udonta','رهبر دزدهای فضایی با قلب پدرانه','Guardians','#2563eb','Yondu','Yondu_(Marvel_Cinematic_Universe)',[6,5,9,8,7,9,8,7,7,7,5,7]],
+['professor-x','پروفسور ایکس','Professor X','رهبر و آموزگار ایکس‌من','XMen','#1d4ed8','X-Men_(film_series)','Professor_X_(film_series)',[10,6,5,10,10,8,4,4,8,9,5,10]],
+['gambit','گمبیت — رمی لوبو','Gambit — Remy LeBeau','قهرمان جذاب و ریسک‌پذیر','XMen','#9333ea','Gambit_(film)','Gambit_(Marvel_Comics)',[7,9,7,5,4,7,9,8,6,6,5,7]],
+['rogue','روگ','Rogue','موتانت قدرتمند و حساس','XMen','#0f766e','Rogue_(Marvel_Comics)','Rogue_(film_series)',[5,6,8,8,4,8,7,4,5,8,3,4]],
+['iceman','آیس‌من — بابی دریک','Iceman — Bobby Drake','موتانت شوخ و وفادار','XMen','#38bdf8','Iceman_(Marvel_Comics)','Iceman_(film_series)',[5,7,7,7,3,8,5,9,6,8,2,4]],
+['colossus','کولوسوس','Colossus','محافظ قدرتمند و مهربان','XMen','#9ca3af','Colossus_(character)','Colossus_(film_series)',[4,3,9,9,4,10,3,4,8,10,2,3]],
+['jubilee','جوبیلی','Jubilee','موتانت پرانرژی و خلاق','XMen','#f59e0b','Jubilee_(comics)','Jubilee_(film_series)',[5,9,6,8,3,7,5,8,5,8,3,3]],
+['professor-x','پروفسور ایکس','Professor X','رهبر و آموزگار ایکس‌من','XMen','#1d4ed8','X-Men_(film_series)','Professor_X_(film_series)',[10,6,5,10,10,8,4,4,8,9,5,10]],
+['maria-hill','ماریا هیل','Maria Hill','مدیر عملیات و واقع‌گرا','Other','#475569','Maria_Hill','Maria_Hill_(Marvel_Cinematic_Universe)',[8,4,7,5,8,8,6,3,9,7,4,9]],
+['sharon','شارون کارتر','Sharon Carter','عامل اطلاعاتی مستقل','Other','#0f766e','Sharon_Carter','Sharon_Carter_(Marvel_Cinematic_Universe)',[7,5,8,6,5,7,8,4,8,6,5,7]],
+['wong','وونگ','Wong','محافظ دانش و نظم جادویی','Other','#b45309','Wong_(Marvel_Comics)','Wong_(Marvel_Cinematic_Universe)',[8,5,7,7,7,9,4,5,9,9,3,8]],
+['america-chavez','آمریکا چاوز','America Chavez','جوان شجاع با توانایی چندجهانی','Other','#2563eb','America_Chavez','America_Chavez_(Marvel_Cinematic_Universe)',[5,7,9,8,3,8,7,6,6,8,3,4]],
+['kate-bishop','کیت بیشاپ','Kate Bishop','تیرانداز جوان و جاه‌طلب','Other','#7c3aed','Kate_Bishop','Kate_Bishop_(Marvel_Cinematic_Universe)',[7,8,7,7,4,8,6,8,6,8,5,6]],
+['echo','اکو — مایا لوپز','Echo — Maya Lopez','مبارزی دقیق و مستقل','Other','#be123c','Echo_(Marvel_Comics)','Maya_Lopez_(Marvel_Cinematic_Universe)',[7,5,9,5,4,7,9,3,8,6,4,7]],
+['ironheart','آیرون‌هارت — ریری ویلیامز','Ironheart — Riri Williams','مخترع جوان و مستقل','Other','#db2777','Ironheart_(character)','Riri_Williams_(Marvel_Cinematic_Universe)',[10,10,6,7,3,7,8,7,5,7,6,6]],
+['loki-variant','سیلوی','Sylvie','نسخه‌ای مستقل و سرسخت از لوکی','Other','#16a34a','Loki_(TV_series)','Sylvie_(Marvel_Cinematic_Universe)',[7,8,7,5,3,5,10,5,6,6,6,8]],
+['agatha','آگاتا هارکنس','Agatha Harkness','جادوگر زیرک و جاه‌طلب','Other','#7e22ce','Agatha_Harkness','Agatha_Harkness_(Marvel_Cinematic_Universe)',[8,8,6,3,5,3,9,7,6,3,9,9]],
+['druig','دروئیگ','Druig','جاودانه‌ای مستقل و منتقد قدرت','Other','#a16207','Eternals_(film)','Druig_(Marvel_Cinematic_Universe)',[7,6,7,8,4,7,9,3,6,7,5,7]],
+['sersi','سرسی','Sersi','جاودانه‌ای مهربان و انسان‌دوست','Other','#0d9488','Eternals_(film)','Sersi_(Marvel_Cinematic_Universe)',[6,7,6,10,4,8,5,5,7,10,2,4]],
+['kingo','کینگو','Kingo','جاودانه‌ای کاریزماتیک و نمایشی','Other','#ca8a04','Eternals_(film)','Kingo_(Marvel_Cinematic_Universe)',[6,8,6,6,4,7,6,9,5,6,4,4]],
+['gilgamesh','گیلگمش','Gilgamesh','محافظ مهربان و قدرتمند','Other','#b45309','Eternals_(film)','Gilgamesh_(Marvel_Cinematic_Universe)',[3,3,9,10,3,10,3,5,8,9,2,2]],
+['eternity','کاپیتان مارول — کارول دنورز','Captain Marvel — Carol Danvers','قهرمان کیهانی مستقل','Avengers','#eab308','Captain_Marvel_(film)','Carol_Danvers_(Marvel_Cinematic_Universe)',[7,6,10,6,7,8,9,4,7,8,6,6]],
+['monica','مونیکا رمبو','Monica Rambeau','قهرمان انرژی‌محور و همدل','Other','#38bdf8','The_Marvels_(film)','Monica_Rambeau_(Marvel_Cinematic_Universe)',[7,6,8,8,6,8,6,4,7,9,4,6]],
+['ms-marvel','میس مارول — کمالا خان','Ms. Marvel — Kamala Khan','قهرمان جوان و پرشور','Avengers','#f97316','Ms._Marvel_(TV_series)','Kamala_Khan_(Marvel_Cinematic_Universe)',[6,10,7,9,4,9,4,8,5,10,3,4]],
+['phoenix','فینیکس — جین گری','Phoenix — Jean Grey','قدرت کیهانی با احساسات عمیق','XMen','#dc2626','Dark_Phoenix_(film)','Jean_Grey_(film_series)',[7,8,8,9,5,7,6,3,3,7,6,5]],
+['miles','مایلز مورالز','Miles Morales','قهرمان جوان و خلاق','Other','#dc2626','Spider-Man:_Into_the_Spider-Verse','Miles_Morales', [7,9,8,9,4,9,5,9,6,10,4,5]],
+['venom','ونوم — ادی براک','Venom — Eddie Brock','ضدقهرمان پرقدرت و وفادار','Other','#334155','Venom_(film)','Venom_(character)',[4,5,9,7,3,8,8,8,4,5,3,3]],
+['morbius','موربیوس','Morbius','دانشمند درگیر نیرویی ناشناخته','Other','#64748b','Morbius_(film)','Morbius_(Marvel_Comics)',[9,5,7,6,3,6,8,2,4,7,3,5]],
+['silver-surfer','سیلور سرفر','Silver Surfer','مسافر کیهانی و فداکار','FantasticFour','#94a3b8','Fantastic_Four:_Rise_of_the_Silver_Surfer','Silver_Surfer_(film)',[8,6,9,8,5,8,9,2,8,9,4,7]],
+['reed-richards','رید ریچاردز','Reed Richards','نابغه علمی چهار شگفت‌انگیز','FantasticFour','#3b82f6','Fantastic_Four_(film_series)','Reed_Richards_(Marvel_Cinematic_Universe)',[10,9,5,6,7,7,6,5,7,8,5,9]],
+['sue-storm','سو استورم','Sue Storm','محافظ خانواده و رهبر آرام','FantasticFour','#60a5fa','Fantastic_Four_(film_series)','Sue_Storm_(Marvel_Comics)',[7,6,7,9,7,10,4,4,8,9,3,7]],
+['johnny-storm','جانی استورم','Johnny Storm','قهرمان آتشین و پرشور','FantasticFour','#f97316','Fantastic_Four_(film_series)','Johnny_Storm_(Marvel_Comics)',[5,8,8,6,3,7,7,9,4,6,5,3]],
+['ben-grimm','بن گریم — تینگ','Ben Grimm — The Thing','دوست وفادار و محافظ','FantasticFour','#a16207','Fantastic_Four_(film_series)','Ben_Grimm_(Marvel_Comics)',[4,4,9,9,4,10,3,6,8,9,2,3]],
+['punisher','پانیشر — فرانک کسل','The Punisher — Frank Castle','مبارز مستقل و سرسخت','Defenders','#6b7280','The_Punisher_(TV_series)','Frank_Castle_(Marvel_Cinematic_Universe)',[6,3,10,4,3,8,10,2,5,4,3,7]],
+['kingpin','کینگ‌پین — ویلسون فیسک','Kingpin — Wilson Fisk','قدرت‌طلب و استراتژیست','Other','#52525b','Kingpin_(character)','Wilson_Fisk_(Marvel_Cinematic_Universe)',[8,5,7,3,9,5,8,2,8,2,10,9]],
+['electra','الکترا ناچیوس','Elektra Natchios','مبارز مستقل و مرموز','Defenders','#be123c','Elektra_(character)','Elektra_(Marvel_Cinematic_Universe)',[7,4,9,4,4,6,10,2,7,5,4,7]],
+['iron-fist','آیرون فیست — دنی رند','Iron Fist — Danny Rand','رزمی‌کار در جست‌وجوی تعادل','Defenders','#16a34a','Iron_Fist_(TV_series)','Danny_Rand_(Marvel_Cinematic_Universe)',[6,5,8,7,4,8,7,5,7,9,3,5]],
+['luke-cage','لوک کیج','Luke Cage','محافظ محله و عدالت‌خواه','Defenders','#ca8a04','Luke_Cage_(TV_series)','Luke_Cage_(Marvel_Cinematic_Universe)',[5,4,9,8,6,9,5,5,8,9,3,5]],
+['jessica-jones','جسیکا جونز','Jessica Jones','کارآگاه مستقل و بی‌پرده','Defenders','#7c3aed','Jessica_Jones_(TV_series)','Jessica_Jones_(Marvel_Cinematic_Universe)',[7,5,8,6,3,7,10,5,5,7,3,6]],
+['dormammu','دورمامو','Dormammu','نیروی کیهانی سلطه‌جو','Other','#6d28d9','Dormammu','Dormammu_(Marvel_Comics)',[8,8,10,1,10,1,10,1,8,1,10,9]],
+['ultron','اولتران','Ultron','هوش مصنوعی با منطق افراطی','Other','#64748b','Ultron','Ultron_(Marvel_Cinematic_Universe)',[10,8,8,1,8,1,10,2,8,1,9,10]],
+['thanos','تانوس','Thanos','فاتح کیهانی با اراده آهنین','Other','#7c3aed','Thanos','Thanos_(Marvel_Cinematic_Universe)',[8,6,10,3,10,5,9,1,9,3,10,10]],
+['green-goblin','گرین گابلین — نورمن آزبورن','Green Goblin — Norman Osborn','نابغه‌ای جاه‌طلب و خطرناک','Other','#15803d','Green_Goblin','Norman_Osborn_(Marvel_Cinematic_Universe)',[9,8,8,2,7,2,9,7,3,2,10,8]],
+['doctor-octopus','دکتر اختاپوس — اتو اکتاویوس','Doctor Octopus — Otto Octavius','دانشمند نابغه با جاه‌طلبی بزرگ','Other','#92400e','Doctor_Octopus','Otto_Octavius_(Marvel_Cinematic_Universe)',[10,8,6,4,6,4,7,3,4,4,9,8]],
+['vulture','والچر — آدرین تومز','Vulture — Adrian Toomes','ضدقهرمان عمل‌گرا و خانواده‌محور','Other','#64748b','Vulture_(Marvel_Comics)','Adrian_Toomes_(Marvel_Cinematic_Universe)',[7,6,7,6,4,8,8,3,7,5,6,7]],
+['shocker','شاکر','Shocker','مبارز خیابانی عمل‌گرا','Other','#b45309','Shocker_(character)','Shocker_(Marvel_Comics)',[5,4,7,3,2,5,8,3,5,4,4,4]],
+['winter-soldier','وینتر سولجر — باکی','Winter Soldier — Bucky Barnes','سرباز سرسخت و وفادار','Thunderbolts','#475569','The_Winter_Soldier','Bucky_Barnes_(Marvel_Cinematic_Universe)',[5,3,9,5,3,9,8,3,5,6,2,6]],
+]
+for (const row of EXTRA) {
+  const [_id,fa_name,en,title,group,color,wiki,alt,vals]=row;
+  if (!CHARS.some(x=>x.id===_id)) C(_id,fa_name,en,title,group,color,wiki,alt,vals,['شخصیت چندبُعدی','تصمیم‌گیری زیر فشار','وفاداری به باورها'],['توانایی سازگاری با موقعیت','نقطه قوت متمایز در تیم'],['چالش در موقعیت‌های پرفشار','نیاز به تعادل میان هدف و روابط'],'پروفایلی بر اساس نسخه‌های سینمایی و ویژگی‌های شناخته‌شده این شخصیت؛ نتیجه آزمون تفسیری و سرگرم‌کننده است.');
+}
+
+/* ۲۰ سؤال — هر گزینه سیگنال‌هایی (۰ تا ۱۰) روی چند بُعد دارد */
+const L=['الف','ب','ج','د'];
+function Q(cat,deco,t,o){return {cat,deco,t,o};}
+const QUESTIONS=[
+Q('تصمیم‌گیری در بحران','cap','در یک مأموریت متوجه می‌شوی نقشه شکست خورده و جان تیمت در خطر است. چه می‌کنی؟',[
+ ['فوراً نقشه‌ای تازه می‌چینم، نقش می‌دهم و همه را آرام نگه می‌دارم.',{ST:9,LE:8,EC:8}],
+ ['خودم را وسط می‌اندازم تا دشمن را از تیم دور کنم.',{CO:10,LO:9,ET:7}],
+ ['با هر چه دم دستم است یک راه‌حل غیرمنتظره می‌سازم.',{CR:10,AN:7,HU:6}],
+ ['اول همه را از خطر بیرون می‌کشم، بعد فکر می‌کنم.',{EM:9,LO:9,EC:4}]]),
+Q('شجاعت در برابر خطر','thor','با دشمنی روبه‌رو می‌شوی که بسیار قوی‌تر از توست. واکنشت؟',[
+ ['مستقیم می‌جنگم، حتی اگر شانس برد کم باشد.',{CO:10,EC:5,ST:3}],
+ ['نقطه‌ضعفش را پیدا می‌کنم و همان‌جا ضربه می‌زنم.',{AN:9,ST:9,CO:6}],
+ ['با شوخی و حواس‌پرتی وقت می‌خرم تا راهی پیدا شود.',{HU:10,CR:8,CO:6}],
+ ['عقب‌نشینی حساب‌شده می‌کنم تا در زمان مناسب برگردم.',{ST:10,EC:8,CO:5}]]),
+Q('هوش تحلیلی','strange','یک معمای بسیار پیچیده پیش روی توست. چطور سراغش می‌روی؟',[
+ ['داده‌ها را جمع می‌کنم و قدم‌به‌قدم منطقی تحلیل می‌کنم.',{AN:10,EC:7,ST:6}],
+ ['به شهود و ایده‌های غیرمعمول اعتماد می‌کنم.',{CR:10,AN:5}],
+ ['از متخصص‌ها کمک می‌گیرم و نظرها را کنار هم می‌گذارم.',{LE:6,EM:6,AN:6,IN:3}],
+ ['آزمون و خطا می‌کنم تا جواب بدهد.',{CO:7,CR:7,AN:4}]]),
+Q('خلاقیت و نوآوری','shuri','فرصت داری چیزی کاملاً جدید بسازی. چه می‌سازی؟',[
+ ['یک ابزار یا فناوری پیشرفته که بازی را عوض کند.',{CR:10,AN:9,AM:7}],
+ ['راهی تازه برای حل مشکل زندگی آدم‌ها.',{CR:8,EM:9,ET:7}],
+ ['قواعد را کنار می‌گذارم و به سبک خودم می‌سازم.',{IN:10,CR:9,CO:6}],
+ ['چیزی که ثابت شده را کامل‌تر و پایدارتر می‌کنم.',{ST:8,AN:7,CR:4,EC:7}]]),
+Q('رهبری و مدیریت گروه','tchalla','گروهی گیج و بی‌هدف است و از تو انتظار می‌رود هدایتش کنی.',[
+ ['هدف را روشن می‌کنم و به هر نفر نقشی می‌دهم.',{LE:10,ST:8}],
+ ['با رفتار خودم الگو می‌شوم و از جلو حرکت می‌کنم.',{LE:8,CO:8,ET:8}],
+ ['اول گوش می‌دهم و بعد اجماع می‌سازم.',{EM:9,LE:6,EC:8}],
+ ['ترجیح می‌دهم رهبر نباشم و روی کار خودم تمرکز کنم.',{IN:9,LE:2,AM:3}]]),
+Q('وفاداری به دوستان','bucky','دوست نزدیکت اشتباه بزرگی کرده و بقیه علیه او هستند.',[
+ ['کنارش می‌مانم، حتی اگر تنها بمانم.',{LO:10,EM:8,ET:5}],
+ ['کمکش می‌کنم اشتباهش را جبران کند.',{LO:8,ET:9,EM:8}],
+ ['صادقانه می‌گویم اشتباه کرده، اما رهایش نمی‌کنم.',{ET:9,LO:7,CO:7}],
+ ['فاصله می‌گیرم؛ اصول برایم مهم‌تر است.',{ET:7,LO:3,IN:8,EM:3}]]),
+Q('مسئولیت‌پذیری','spider','اشتباه تو باعث خسارت به دیگران شده است. اولین واکنشت؟',[
+ ['فوراً مسئولیتش را می‌پذیرم و جبران را شروع می‌کنم.',{ET:10,LO:7,EC:7}],
+ ['خیلی خودم را سرزنش می‌کنم و سنگینی‌اش روی دوشم می‌ماند.',{EM:8,EC:3,ET:8}],
+ ['علت را تحلیل می‌کنم تا دیگر تکرار نشود.',{AN:9,ST:8,EC:8}],
+ ['با کمی شوخی فشار را سبک می‌کنم و ادامه می‌دهم.',{HU:9,EC:5,ET:5}]]),
+Q('کنترل خشم','hulk','کسی در جمع به عزیزی از تو توهین می‌کند. چه می‌کنی؟',[
+ ['آرام می‌مانم و پاسخی حساب‌شده می‌دهم.',{EC:10,ST:8}],
+ ['خشمم را نشان می‌دهم؛ تحمل چنین چیزی را ندارم.',{EC:2,CO:8,LO:8}],
+ ['با یک کنایه تیز جوابش را می‌دهم.',{HU:9,AN:6,EC:6}],
+ ['بیرون می‌روم تا خنک شوم و بعد برمی‌گردم.',{EC:7,IN:7,EM:5}]]),
+Q('رفتار در برابر بی‌عدالتی','daredevil','می‌بینی یک فرد قدرتمند به ناحق به ضعیف‌تری فشار می‌آورد.',[
+ ['علنی جلویش می‌ایستم.',{CO:10,ET:9,LE:7}],
+ ['بی‌صدا مدرک جمع می‌کنم و ضربه‌ای حساب‌شده می‌زنم.',{ST:9,AN:8,IN:8}],
+ ['آدم‌ها را جمع می‌کنم تا با هم مقابله کنیم.',{LE:8,EM:8,ST:7,LO:7}],
+ ['عدالت را به روش خودم و بیرون از قانون اجرا می‌کنم.',{IN:10,CO:8,ET:4,AM:5}]]),
+Q('کار گروهی یا فردی','fury','ترجیح می‌دهی کار مهم را چطور انجام دهی؟',[
+ ['با تیم کامل؛ تیم بزرگ‌تر از مجموع افراد است.',{LO:9,EM:8,IN:2}],
+ ['تنها؛ سریع‌تر و بی‌دردسرتر است.',{IN:10,AN:6,LO:3}],
+ ['با گروهی کوچک و کاملاً قابل‌اعتماد.',{LO:8,IN:6,ST:6}],
+ ['خودم هدایت‌شان می‌کنم تا درست پیش برود.',{LE:10,AM:7}]]),
+Q('واکنش به شکست','starlord','پروژه مهمی که مدت‌ها رویش کار کرده بودی شکست خورد.',[
+ ['دوباره تلاش می‌کنم، این بار سخت‌تر.',{CO:8,AM:8,EC:7}],
+ ['درس می‌گیرم و برنامه‌ای جدید می‌چینم.',{AN:8,ST:9,EC:8}],
+ ['به دوستانم تکیه می‌کنم و با آن‌ها صحبت می‌کنم.',{EM:8,LO:8,IN:3}],
+ ['مدتی ساکت می‌شوم و بدون کسی با آن کنار می‌آیم.',{EC:3,IN:8,EM:5}]]),
+Q('فداکاری برای دیگران','groot','برای نجات همه باید چیز بسیار باارزشی از خودت را بدهی.',[
+ ['بی‌تردید می‌دهم.',{ET:10,CO:9,LO:9,AM:1}],
+ ['تا آخرین لحظه دنبال راهی می‌گردم که کسی قربانی نشود.',{CR:9,ST:8,EM:8}],
+ ['می‌دهم، ولی با درد و تردید.',{EM:9,EC:5,ET:8}],
+ ['سخت است؛ زندگی خودم هم ارزش دارد و باید حساب کنم.',{IN:8,AM:7,ET:4,EM:4}]]),
+Q('رابطه با قوانین','cap','قانونی را مزاحم کار درست می‌بینی. چه می‌کنی؟',[
+ ['قوانین چارچوب لازم‌اند؛ تا جای ممکن رعایتشان می‌کنم.',{ET:8,LE:7,EC:8,IN:3}],
+ ['تا وقتی منطقی‌اند رعایت می‌کنم؛ وگرنه راه دیگری می‌روم.',{AN:8,ST:7,IN:6}],
+ ['قوانین برای شکستن‌اند، اگر هدف ارزشش را داشته باشد.',{IN:10,CR:8,CO:7,ET:4}],
+ ['اگر لازم باشد قانون جدیدی می‌سازم.',{AM:9,LE:8,IN:8,ST:7}]]),
+Q('اعتماد به دیگران','falcon','غریبه‌ای در لحظه‌ای سخت پیشنهاد کمک می‌دهد.',[
+ ['اعتماد می‌کنم؛ بیشتر آدم‌ها خوب‌اند.',{EM:9,ET:7,AN:3}],
+ ['محتاط می‌مانم و او را کمی محک می‌زنم.',{AN:8,ST:8,EC:7}],
+ ['شک می‌کنم؛ احتمالاً انگیزه‌ای پنهان دارد.',{AN:8,IN:8,EM:3}],
+ ['از حس درونی و رفتارش برداشت می‌کنم.',{CR:6,EM:7,IN:6}]]),
+Q('برنامه‌ریزی یا تصمیم سریع','natasha','لحظه‌ای حساس است و وقت کم. چطور تصمیم می‌گیری؟',[
+ ['از قبل برنامه دقیق می‌چینم و طبقش جلو می‌روم.',{ST:10,AN:8,EC:8}],
+ ['بداهه عمل می‌کنم؛ اکشن بهتر از نقشه است.',{CR:8,CO:8,ST:3}],
+ ['سریع و با شهودِ برآمده از تجربه تصمیم می‌گیرم.',{AN:6,LE:7,ST:7,CO:7}],
+ ['ترجیح می‌دهم دیگران تصمیم بگیرند و من اجرا کنم.',{LO:6,LE:2,EM:6}]]),
+Q('مدیریت احساسات','wanda','غم یا اضطراب شدیدی به سراغت آمده. چه می‌کنی؟',[
+ ['با دوستان یا خانواده‌ام صحبت می‌کنم.',{EM:9,LO:8}],
+ ['خودم را غرق کار و هدف می‌کنم.',{EC:7,AM:7,IN:6}],
+ ['سرکوبش می‌کنم و با خودم کنار می‌آیم.',{EC:6,IN:8,EM:3}],
+ ['با طنز و خنده از شدتش می‌کاهم.',{HU:10,CR:6,EC:5}]]),
+Q('شوخ‌طبعی در شرایط سخت','deadpool','در بدترین لحظه‌ی یک ماجرا، واکنش‌ات چیست؟',[
+ ['شوخی می‌کنم؛ همین نگهم می‌دارد.',{HU:10,CO:7}],
+ ['جدی می‌مانم؛ شوخی بی‌جا در این لحظه نادرست است.',{HU:2,EC:8,ET:7}],
+ ['با یک طعنه تیز فضا را می‌شکنم.',{HU:8,AN:7,AM:6}],
+ ['با کلمات آرام‌بخش به دوستانم دل می‌دهم.',{HU:6,EM:9,LO:8}]]),
+Q('برخورد با قدرت و نفوذ','loki','قدرت و نفوذ بسیار بزرگی در اختیارت قرار می‌گیرد.',[
+ ['برای محافظت از آدم‌ها استفاده‌اش می‌کنم.',{ET:10,EM:8,AM:3}],
+ ['فقط با نظارت و پاسخ‌گویی به دیگران.',{ET:9,EC:8,LE:4,AM:2}],
+ ['برای ساختن دنیایی که خودم درست می‌دانم.',{AM:10,LE:9,ST:8,ET:4}],
+ ['آن را رد می‌کنم؛ نیازی به آن ندارم.',{IN:8,AM:1,EC:7}]]),
+Q('منافع شخصی یا خیر عمومی','ironman','باید بین منفعت خودت و خیر عمومی انتخاب کنی.',[
+ ['خیر عمومی؛ همیشه.',{ET:10,EM:8,AM:2}],
+ ['میانه را می‌گیرم و تعادل برقرار می‌کنم.',{ST:8,AN:7,ET:6}],
+ ['اول عزیزان نزدیکم را حفظ می‌کنم.',{LO:10,EM:7,ET:4}],
+ ['هدف بزرگ‌تر اهمیت دارد، حتی اگر هزینه‌ای داشته باشد.',{AM:9,ST:9,ET:3,EM:3}]]),
+Q('انتخاب اخلاقی دشوار','vision','برای نجات هزار نفر باید به یک بی‌گناه آسیب برسد، یا دنبال راه دیگر بگردی.',[
+ ['هیچ جانی قابل معامله نیست؛ راه سومی می‌سازم.',{ET:10,CR:9,CO:8}],
+ ['اکثریت را نجات می‌دهم؛ منطق این را می‌گوید.',{AN:9,ET:5,EC:8,EM:3}],
+ ['خودم را فدا می‌کنم تا هیچ‌کس قربانی نشود.',{CO:10,ET:10,LO:8}],
+ ['تصمیم را به نهادی قانونی و بی‌طرف می‌سپارم.',{ET:8,EC:7,LE:3,IN:2}]])
+];
+
+/* ---------- موتور امتیازدهی ---------- */
+function validateAnswers(a){
+  if(!Array.isArray(a)||a.length!==QUESTIONS.length) throw new Error('تعداد پاسخ‌ها نادرست است');
+  a.forEach((v,i)=>{ if(!Number.isInteger(v)||v<0||v>=QUESTIONS[i].o.length) throw new Error('پاسخ سؤال '+(i+1)+' کامل نیست'); });
+}
+/* پروفایل کاربر = میانگین سیگنال‌های همه‌ی گزینه‌های انتخاب‌شده در هر بُعد */
+function buildProfile(answers){
+  validateAnswers(answers);
+  const sum={},cnt={};DIMS.forEach(d=>{sum[d]=0;cnt[d]=0;});
+  answers.forEach((a,i)=>{const s=QUESTIONS[i].o[a][1];for(const d in s){sum[d]+=s[d];cnt[d]++;}});
+  const raw={};DIMS.forEach(d=>{raw[d]=cnt[d]?sum[d]/cnt[d]:5;});
+  /* میانگین‌گیری پاسخ‌ها طبیعتاً پروفایل را به مرکز می‌کشد؛ برای مقایسه عادلانه با پروفایل شخصیت‌ها،
+     هر بُعد با یک کالیبراسیون ثابت (۳۰۰۰ پاسخ‌دهی شبه‌تصادفی با seed ثابت) هم‌مقیاس می‌شود. */
+  const u={};DIMS.forEach(d=>{const k=CAL.sdC[d]/CAL.sdU[d];u[d]=Math.max(0,Math.min(10,CAL.muC[d]+(raw[d]-CAL.muU[d])*k));});
+  return {u,raw,cnt};
+}
+function rawProfile(answers){
+  const sum={},cnt={};DIMS.forEach(d=>{sum[d]=0;cnt[d]=0;});
+  answers.forEach((a,i)=>{const s=QUESTIONS[i].o[a][1];for(const d in s){sum[d]+=s[d];cnt[d]++;}});
+  const r={};DIMS.forEach(d=>{r[d]=cnt[d]?sum[d]/cnt[d]:5;});return r;
+}
+const CAL=(function(){
+  let seed=20260611;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const N=3000,m={},v={};DIMS.forEach(d=>{m[d]=0;v[d]=0;});const rows=[];
+  for(let n=0;n<N;n++){const r=rawProfile(QUESTIONS.map(q=>Math.floor(rnd()*q.o.length)));rows.push(r);DIMS.forEach(d=>m[d]+=r[d]/N);}
+  rows.forEach(r=>DIMS.forEach(d=>v[d]+=(r[d]-m[d])**2/N));
+  const muC={},sdC={},muU={},sdU={};
+  DIMS.forEach(d=>{const xs=CHARS.map(c=>c.p[d]);const mu=xs.reduce((a,b)=>a+b,0)/xs.length;muC[d]=mu;sdC[d]=Math.sqrt(xs.reduce((a,b)=>a+(b-mu)**2,0)/xs.length)||1;muU[d]=m[d];sdU[d]=Math.sqrt(v[d])||1;});
+  return {muC,sdC,muU,sdU};
+})();
+const WSUM=DIMS.reduce((s,d)=>s+W[d],0);
+/* فاصله اقلیدسی وزن‌دار نرمال‌شده: بیشینه ممکن = ۱۰ */
+function wdist(u,p){let n=0;for(const d of DIMS){const x=u[d]-p[d];n+=W[d]*x*x;}return Math.sqrt(n/WSUM);}
+const MAXD=Math.sqrt(DIMS.reduce((s,d)=>s+W[d]*100,0)/WSUM);
+function cosine(u,p){let a=0,b=0,c=0;for(const d of DIMS){a+=u[d]*p[d];b+=u[d]*u[d];c+=p[d]*p[d];}return a/(Math.sqrt(b*c)||1);}
+function computeResult(answers){
+  const {u,cnt}=buildProfile(answers);
+  const ranked=CHARS.map(c=>{const dist=wdist(u,c.p);const sim=Math.max(0,Math.min(1,1-dist/MAXD));return {c,dist,sim,pct:sim*100,cos:cosine(u,c.p)};});
+  /* رفع تساوی: شباهت بیشتر → شباهت کسینوسی بیشتر → شناسه (الفبایی) */
+  ranked.sort((a,b)=>(Math.abs(a.sim-b.sim)>1e-9?b.sim-a.sim:(Math.abs(a.cos-b.cos)>1e-9?b.cos-a.cos:(a.c.id<b.c.id?-1:1))));
+  return {u,cnt,ranked,top:ranked[0]};
+}
+/* سهم هر بُعد در تطبیق: نزدیکی × وزن × برجستگی */
+function contributions(u,c){
+  return DIMS.map(d=>({d,close:1-Math.abs(u[d]-c.p[d])/10,score:W[d]*(1-Math.abs(u[d]-c.p[d])/10)*((u[d]+c.p[d])/20)}))
+    .sort((a,b)=>b.score-a.score);
+}
+if(typeof module!=='undefined'){module.exports={DIMS,W,CHARS,QUESTIONS,computeResult,buildProfile,contributions,MAXD};}
+</script>
+
+<!-- ======================= UI ======================= -->
+<script id="ui">
+(function(){
+"use strict";
+if(typeof document==='undefined')return;
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫');
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const byId=Object.fromEntries(CHARS.map(c=>[c.id,c]));
+const state={i:0,answers:Array(QUESTIONS.length).fill(null),locked:false,result:null,timer:null,view:'landing'};
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* ---------- مدیریت تصاویر ---------- */
+const titleCache=new Map();
+function fetchTitle(t){
+  if(titleCache.has(t))return titleCache.get(t);
+  const p=(async()=>{
+    try{const s=sessionStorage.getItem('mdna:'+t);if(s!==null)return s==='-'?null:JSON.parse(s);}catch(e){}
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
+    try{
+      const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)+'?redirect=true',{signal:ctl.signal,headers:{Accept:'application/json'}});
+      if(!r.ok)throw 0;const j=await r.json();
+      const o=j.thumbnail||j.originalimage;
+      const v=o?{thumb:(j.thumbnail&&j.thumbnail.source)||j.originalimage.source,full:(j.originalimage&&j.originalimage.source)||j.thumbnail.source}:null;
+      try{sessionStorage.setItem('mdna:'+t,v?JSON.stringify(v):'-');}catch(e){}
+      return v;
+    }catch(e){return null;}finally{clearTimeout(to);}
+  })();
+  titleCache.set(t,p);return p;
+}
+function initials(c){return c.en.split(/[\s—\-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+function picHTML(c){return `<div class="pic" data-id="${c.id}" style="--c:${c.color}"><div class="fb"><b>${esc(initials(c))}</b><span>${esc(c.en.split(' — ')[0])}</span></div></div>`;}
+async function hydrate(el,full){
+  if(el.dataset.h)return;el.dataset.h='1';
+  const c=byId[el.dataset.id];if(!c)return;
+  const img=new Image();img.alt=c.fa;img.decoding='async';
+  const sources=[];if(IMAGE_OVERRIDES[c.id])sources.push({o:IMAGE_OVERRIDES[c.id]});
+  [c.alt,c.wiki].forEach(t=>{if(t)sources.push({t});});
+  let k=0;
+  async function next(){
+    while(k<sources.length){
+      const s=sources[k++];
+      if(s.o){img.src=s.o;return;}
+      const v=await fetchTitle(s.t);
+      if(v){img.src=full?v.full:v.thumb;return;}
+    }
+  }
+  img.onload=()=>{el.classList.add('ok');};
+  img.onerror=()=>{next();};
+  el.appendChild(img);
+  next();
+}
+let io=null;
+function observe(root,full){
+  const els=[...root.querySelectorAll('.pic[data-id]:not([data-h])')];
+  if(!('IntersectionObserver' in window)){els.forEach(e=>hydrate(e,full));return;}
+  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);hydrate(e.target,e.target.dataset.full==='1');}}),{rootMargin:'250px'});
+  els.forEach(e=>{if(full)e.dataset.full='1';io.observe(e);});
+}
+
+/* ---------- ذرات پس‌زمینه ---------- */
+(function fx(){
+  if(RM)return;const cv=$('#fx'),x=cv.getContext('2d');let w,h,P=[];
+  function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;P=Array.from({length:Math.min(55,Math.floor(w/22))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.05,c:['255,75,80','138,92,255','46,123,255'][Math.floor(Math.random()*3)]}));}
+  size();addEventListener('resize',size);
+  (function loop(){
+    if(!document.hidden){x.clearRect(0,0,w,h);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}x.beginPath();x.fillStyle=`rgba(${p.c},.7)`;x.shadowBlur=10;x.shadowColor=`rgba(${p.c},1)`;x.arc(p.x,p.y,p.r,0,6.283);x.fill();}}
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- ناوبری ---------- */
+function show(v){
+  ['landing','quiz','loading','result'].forEach(id=>{$('#'+id).hidden=id!==v;});
+  state.view=v;scrollTo({top:0,behavior:'auto'});
+}
+
+/* ---------- صفحه ورود ---------- */
+const HERO=[['ironman',4,6,170,-14,22],['cap',72,8,150,10,16],['spider',14,52,140,8,26],['thor',80,50,170,-8,18],['wanda',30,70,130,12,30],['tchalla',58,72,140,-10,20],['natasha',2,28,120,6,14],['strange',88,22,125,-6,24],['loki',46,2,120,5,12]];
+(function landing(){
+  $('#chipQ').textContent=fa(QUESTIONS.length)+' سؤال';$('#chipC').textContent=fa(CHARS.length)+' شخصیت مارولی';
+  const f=$('#floaters');
+  f.innerHTML=HERO.map(([id,l,t,w,rot,d],i)=>`<div class="fl" style="left:${l}%;top:${t}%;--w:${w}px;--rot:${rot}deg;--d:${d}"><div class="in" style="--t:${6+i%4}s;animation-delay:-${i}s">${picHTML(byId[id])}</div></div>`).join('');
+  observe(f,false);
+  if(RM)return;const hero=$('#hero');let raf=0,px=0,py=0;
+  function upd(){raf=0;hero.style.setProperty('--mx',px.toFixed(2));hero.style.setProperty('--my',py.toFixed(2));}
+  function mv(cx,cy){const r=hero.getBoundingClientRect();px=((cx-r.left)/r.width-.5)*2;py=((cy-r.top)/r.height-.5)*2;if(!raf)raf=requestAnimationFrame(upd);}
+  hero.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});
+  hero.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY);},{passive:true});
+})();
+
+/* ---------- آزمون ---------- */
+function answeredCount(){return state.answers.filter(a=>a!==null).length;}
+function firstUnanswered(){return state.answers.findIndex(a=>a===null);}
+function startQuiz(reset){
+  if(reset){state.answers=Array(QUESTIONS.length).fill(null);state.i=0;state.result=null;}
+  clearTimeout(state.timer);state.locked=false;show('quiz');renderQ();
+}
+function renderQ(focus){
+  const i=state.i,q=QUESTIONS[i],n=QUESTIONS.length,ac=answeredCount();
+  $('#qNum').textContent=`سؤال ${fa(i+1)} از ${fa(n)}`;
+  $('#qCat').textContent=q.cat;
+  $('#pfill').style.width=(ac/n*100)+'%';
+  const pb=$('#pbar');pb.setAttribute('aria-valuenow',ac);pb.setAttribute('aria-valuetext',`${fa(ac)} پاسخ از ${fa(n)}`);
+  const fu=firstUnanswered();const maxJump=fu===-1?n-1:fu;
+  $('#dots').innerHTML=QUESTIONS.map((_,k)=>`<button class="dot${state.answers[k]!==null?' done':''}${k===i?' cur':''}" data-k="${k}" aria-label="سؤال ${fa(k+1)}" ${k>maxJump?'disabled':''}></button>`).join('');
+  const av=$('#qAv');av.innerHTML=picHTML(byId[q.deco]);observe(av,false);
+  $('#qText').textContent=q.t;
+  $('#opts').innerHTML=q.o.map((o,k)=>`<button class="opt" role="radio" aria-checked="${state.answers[i]===k}" data-k="${k}"><span class="ltr">${L[k]}</span><span>${esc(o[0])}</span></button>`).join('');
+  $('#prevBtn').disabled=i===0;
+  const last=i===n-1;
+  $('#nextBtn').hidden=last;$('#finishBtn').hidden=!last;
+  $('#nextBtn').disabled=state.answers[i]===null;
+  $('#finishBtn').disabled=ac<n;
+  if(focus)$('#qText').focus({preventScroll:true});
+}
+function goto(k){clearTimeout(state.timer);state.locked=false;state.i=Math.max(0,Math.min(QUESTIONS.length-1,k));renderQ(true);}
+function choose(k){
+  if(state.locked)return;
+  const i=state.i;state.answers[i]=k;
+  document.querySelectorAll('#opts .opt').forEach((b,j)=>b.setAttribute('aria-checked',j===k));
+  $('#pfill').style.width=(answeredCount()/QUESTIONS.length*100)+'%';
+  $('#nextBtn').disabled=false;$('#finishBtn').disabled=answeredCount()<QUESTIONS.length;
+  if(i<QUESTIONS.length-1){state.locked=true;state.timer=setTimeout(()=>{state.locked=false;if(state.view==='quiz'&&state.i===i)goto(i+1);},RM?0:380);}
+  else renderQ();
+}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.k);});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b&&!b.disabled)goto(+b.dataset.k);});
+$('#prevBtn').onclick=()=>goto(state.i-1);
+$('#nextBtn').onclick=()=>{if(state.answers[state.i]!==null)goto(state.i+1);};
+$('#finishBtn').onclick=finish;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){const d=$('#detail'),g=$('#gallery');if(!d.hidden)closeModal(d);else if(!g.hidden)closeModal(g);return;}
+  if(state.view!=='quiz'||!$('#gallery').hidden||!$('#detail').hidden)return;
+  if(e.target.matches('input,select,textarea'))return;
+  if(/^[1-4]$/.test(e.key))choose(+e.key-1);
+  else if(e.key==='ArrowLeft'&&state.answers[state.i]!==null&&state.i<QUESTIONS.length-1)goto(state.i+1);
+  else if(e.key==='ArrowRight'&&state.i>0)goto(state.i-1);
+});
+
+/* ---------- تحلیل و نتیجه ---------- */
+function finish(){
+  const fu=firstUnanswered();
+  if(fu!==-1){toast('هنوز به سؤال '+fa(fu+1)+' پاسخ نداده‌ای.');goto(fu);return;}
+  try{state.result=computeResult(state.answers);}catch(err){toast('خطا در تحلیل: '+err.message);return;}
+  runLoading();
+}
+const MSG=['خواندن الگوی تصمیم‌های تو...','سنجش ۱۲ بُعد شخصیتی...','مقایسه با '+fa(CHARS.length)+' شخصیت مارولی...','محاسبه شباهت وزن‌دار...','آماده‌سازی هویت نهایی...'];
+function runLoading(){
+  show('loading');const f=$('#lfill'),st=$('#lstat'),dur=RM?700:3000,t0=performance.now();
+  (function step(now){
+    const p=Math.min(1,(now-t0)/dur);f.style.width=(p*100)+'%';$('#lbarA').setAttribute('aria-valuenow',Math.round(p*100));
+    st.textContent=MSG[Math.min(MSG.length-1,Math.floor(p*MSG.length))];
+    if(p<1)requestAnimationFrame(step);else{renderResult();show('result');}
+  })(t0);
+}
+function radar(u,c){
+  const N=DIMS.length,R=130,cx=220,cy=215;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/N,r=R*v/10;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  const poly=v=>DIMS.map((d,i)=>pt(i,v[d]).map(n=>n.toFixed(1)).join(',')).join(' ');
+  const rings=[2.5,5,7.5,10].map(r=>`<polygon points="${DIMS.map((_,i)=>pt(i,r).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.14)"/>`).join('');
+  const axes=DIMS.map((_,i)=>{const p=pt(i,10);return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(255,255,255,.1)"/>`;}).join('');
+  const labels=DIMS.map((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/N,x=cx+(R+16)*Math.cos(a),y=cy+(R+16)*Math.sin(a)+4,co=Math.cos(a);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#cdd2ea" font-size="12" text-anchor="${co>.3?'start':co<-.3?'end':'middle'}">${DIM_FA[d]}</text>`;}).join('');
+  return `<svg viewBox="0 0 440 430" role="img" aria-label="نمودار راداری ابعاد شخصیتی تو در برابر ${esc(c.fa)}">${rings}${axes}<polygon points="${poly(c.p)}" fill="${c.color}" fill-opacity=".28" stroke="${c.color}" stroke-width="2"/><polygon points="${poly(u)}" fill="#7fb2ff" fill-opacity=".3" stroke="#7fb2ff" stroke-width="2.5"/>${labels}</svg>`;
+}
+function bestAnswerFor(d){
+  let best=null;state.answers.forEach((a,i)=>{const v=QUESTIONS[i].o[a][1][d];if(v!==undefined&&(!best||v>best.v))best={v,i,t:QUESTIONS[i].o[a][0]};});return best;
+}
+function lvl(v){return v>=8?'بسیار بالا':v>=6.5?'بالا':v>=4.5?'متوسط':v>=3?'پایین':'خیلی پایین';}
+function why(res){
+  const {u,top}=res,c=top.c,con=contributions(u,c),s3=con.slice(0,3);
+  const farthest=DIMS.map(d=>({d,diff:Math.abs(u[d]-c.p[d])})).sort((a,b)=>b.diff-a.diff)[0];
+  const ut=DIMS.map(d=>({d,v:u[d]})).sort((a,b)=>b.v-a.v);
+  const para=`پاسخ‌های تو بیشترین قوت را در «${DIM_FA[ut[0].d]}»، «${DIM_FA[ut[1].d]}» و «${DIM_FA[ut[2].d]}» نشان داد و کمترین را در «${DIM_FA[ut[ut.length-1].d]}». این الگو با پروفایل ${c.fa.split(' — ')[0]} به میزان ${fa(top.pct.toFixed(1))}٪ هم‌خوانی دارد. بیشترین فاصله‌ات با او در «${DIM_FA[farthest.d]}» است (تو: ${fa(u[farthest.d].toFixed(1))}، او: ${fa(c.p[farthest.d])}).`;
+  const items=s3.map(x=>{const b=bestAnswerFor(x.d);return `<li><b>${DIM_FA[x.d]}</b> — امتیاز تو ${fa(u[x.d].toFixed(1))} (${lvl(u[x.d])}) و امتیاز ${esc(c.fa.split(' — ')[0])} ${fa(c.p[x.d])} از ۱۰ است؛ ${b?`این بُعد مخصوصاً در پاسخ سؤال ${fa(b.i+1)} («${esc(b.t.length>60?b.t.slice(0,58)+'…':b.t)}») دیده شد.`:''}</li>`;}).join('');
+  return {para,items};
+}
+function renderResult(){
+  const res=state.result,top=res.top,c=top.c,u=res.u,w=why(res);
+  const alts=res.ranked.slice(1,4);
+  const t5=DIMS.map(d=>({d,v:u[d]})).sort((a,b)=>b.v-a.v).slice(0,5);
+  const [nm,sub]=c.fa.split(' — ');
+  const circ=2*Math.PI*54;
+  $('#resBody').innerHTML=`
+  <div class="kick">MARVEL GALAXY — شخصیت مارولی تو</div>
+  <div class="hero-r" style="--c:${c.color}">
+    <div class="rimg">${picHTML(c)}</div>
+    <div>
+      <span class="ptag">${esc(c.title)}</span>
+      <h2 class="rname">${esc(nm)}</h2>
+      <p class="ren">${esc(c.en)}${sub?'':''}</p>
+      <div class="simrow">
+        <div class="ring" role="img" aria-label="${fa(top.pct.toFixed(1))} درصد شباهت"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle id="ringC" cx="60" cy="60" r="54" fill="none" stroke="${c.color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px ${c.color})"/></svg><div class="n">${fa(Math.round(top.pct))}٪</div></div>
+        <div class="simtxt"><b>درصد شباهت: ${fa(top.pct.toFixed(1))}٪</b><p>فاصله وزن‌دار تو تا پروفایل او: ${fa(top.dist.toFixed(2))} از حداکثر ${fa(MAXD.toFixed(1))}</p></div>
+      </div>
+      <p style="margin:0 0 12px">${esc(c.intro)}</p>
+      <div class="panel"><h3>تحلیل شخصی‌شده برای تو</h3><p style="margin:0">${w.para}</p></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>چرا این شخصیت؟</h3><ul class="pl why">${w.items}</ul></div>
+    <div class="panel"><h3>پنج ویژگی برجسته تو</h3><div class="traits">${t5.map(x=>`<span class="trait">${DIM_FA[x.d]} · ${fa(x.v.toFixed(1))}</span>`).join('')}</div>
+      <h3 style="margin-top:16px">ویژگی‌های شاخص ${esc(nm)}</h3><div class="traits">${c.traits.map(t=>`<span class="trait">${esc(t)}</span>`).join('')}</div></div>
+    <div class="panel"><h3>نقاط قوت احتمالی</h3><ul class="pl">${c.pros.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div class="panel"><h3>چالش‌های احتمالی</h3><ul class="pl">${c.cons.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div class="panel radarwrap"><h3>نمودار ابعاد شخصیتی</h3>${radar(u,c)}<div class="legend"><span><i style="background:#7fb2ff"></i>تو</span><span><i style="background:${c.color}"></i>${esc(nm)}</span></div></div>
+    <div class="panel"><h3>امتیاز دقیق ابعاد</h3><div class="dimbars">${DIMS.map(d=>`<div class="db"><span>${DIM_FA[d]}</span><div class="tr"><i style="width:${u[d]*10}%"></i></div><span>${fa(u[d].toFixed(1))}</span></div>`).join('')}</div></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>سه تطبیق بعدی</h3>
+    <div class="alt">${alts.map((a,k)=>`<button class="altc" data-id="${a.c.id}"><div class="th">${picHTML(a.c)}</div><div><small>#${fa(k+2)}</small><b>${esc(a.c.fa.split(' — ')[0])}</b><small>${esc(a.c.en)}</small><span class="pc">${fa(a.pct.toFixed(1))}٪</span></div></button>`).join('')}</div></div>
+  <div class="actions">
+    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/${encodeURIComponent(c.wiki)}">مشاهده شخصیت در منبع اصلی</a>
+    <button class="btn" id="shareBtn">اشتراک‌گذاری نتیجه</button>
+    <button class="btn" id="saveBtn">ذخیره کارت نتیجه (تصویر)</button>
+    <button class="btn primary" id="againBtn">آزمون دوباره</button>
+  </div>
+  <p class="disc">این نتیجه یک تحلیل سرگرم‌کننده است، نه تشخیص روان‌شناختی یا آزمون علمی معتبر. درصدها با فاصله اقلیدسی وزن‌دار بین پاسخ‌های تو و پروفایل عددی هر شخصیت محاسبه شده‌اند.</p>`;
+  observe($('#resBody'),true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$('#ringC');if(r)r.style.strokeDashoffset=circ*(1-top.sim);}));
+  $('#againBtn').onclick=()=>startQuiz(true);
+  $('#shareBtn').onclick=share;$('#saveBtn').onclick=saveCard;
+  $('#resBody').querySelectorAll('.altc').forEach(b=>b.onclick=()=>openDetail(b.dataset.id));
+}
+async function share(){
+  const t=state.result.top,txt=`من در MARVEL GALAXY شبیه ${t.c.fa.split(' — ')[0]} (${t.c.en}) هستم — ${fa(t.pct.toFixed(1))}٪ شباهت! تو شبیه کدام قهرمانی؟`;
+  const data={title:'MARVEL GALAXY',text:txt};if(/^https?:/.test(location.href))data.url=location.href;
+  try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(txt+(data.url?' '+data.url:''));toast('متن نتیجه کپی شد.');}catch(e){toast('مرورگر اجازه کپی نداد؛ متن را دستی کپی کن.');}
+}
+/* ---------- ذخیره کارت با Canvas ---------- */
+function wrap(x,text,maxW){const ws=text.split(' '),lines=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}if(cur)lines.push(cur);return lines;}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
+async function saveCard(){
+  const btn=$('#saveBtn');btn.disabled=true;
+  try{
+    const res=state.result,c=res.top.c,u=res.u;
+    try{await document.fonts.ready;}catch(e){}
+    let img=null;
+    const srcs=[];if(IMAGE_OVERRIDES[c.id])srcs.push(IMAGE_OVERRIDES[c.id]);
+    for(const t of [c.wiki,c.alt]){const v=await fetchTitle(t);if(v)srcs.push(v.full,v.thumb);}
+    for(const s of srcs){img=await loadImg(s);if(img)break;}
+    const W_=1080,H_=1500,cv=document.createElement('canvas');cv.width=W_;cv.height=H_;const x=cv.getContext('2d');
+    const g=x.createLinearGradient(0,0,W_,H_);g.addColorStop(0,'#07080f');g.addColorStop(.5,'#141735');g.addColorStop(1,'#2a0b1a');x.fillStyle=g;x.fillRect(0,0,W_,H_);
+    const rg=x.createRadialGradient(W_*.5,500,50,W_*.5,500,700);rg.addColorStop(0,c.color+'66');rg.addColorStop(1,'transparent');x.fillStyle=rg;x.fillRect(0,0,W_,H_);
+    x.direction='rtl';x.textAlign='center';
+    x.fillStyle='#fff';x.font='900 44px Vazirmatn,Tahoma,sans-serif';x.direction='ltr';x.fillText('MARVEL  GALAXY',W_/2,86);x.direction='rtl';
+    const ix=190,iy=130,iw=700,ih=720;
+    x.save();x.beginPath();x.roundRect(ix,iy,iw,ih,36);x.clip();
+    const fg=x.createLinearGradient(ix,iy,ix+iw,iy+ih);fg.addColorStop(0,c.color);fg.addColorStop(1,'#0b0d18');x.fillStyle=fg;x.fillRect(ix,iy,iw,ih);
+    if(img){const r=Math.max(iw/img.width,ih/img.height),dw=img.width*r,dh=img.height*r;x.drawImage(img,ix+(iw-dw)/2,iy,dw,dh);}
+    else{x.fillStyle='rgba(255,255,255,.9)';x.font='900 200px Vazirmatn,Tahoma,sans-serif';x.direction='ltr';x.fillText(initials(c),W_/2,iy+ih/2+60);x.direction='rtl';}
+    x.restore();x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=2;x.beginPath();x.roundRect(ix,iy,iw,ih,36);x.stroke();
+    x.fillStyle='#fff';x.font='800 70px Vazirmatn,Tahoma,sans-serif';x.fillText(c.fa.split(' — ')[0],W_/2,960);
+    x.fillStyle='#a9aec8';x.font='500 32px Vazirmatn,Tahoma,sans-serif';x.direction='ltr';x.fillText(c.en,W_/2,1010);x.direction='rtl';
+    x.fillStyle='#7fb2ff';x.font='900 84px Vazirmatn,Tahoma,sans-serif';x.fillText(fa(res.top.pct.toFixed(1))+'٪ شباهت',W_/2,1120);
+    const t5=DIMS.map(d=>({d,v:u[d]})).sort((a,b)=>b.v-a.v).slice(0,5);
+    x.fillStyle='#e9ecf8';x.font='600 34px Vazirmatn,Tahoma,sans-serif';
+    wrap(x,'ویژگی‌های برجسته من: '+t5.map(t=>DIM_FA[t.d]).join('، '),900).forEach((l,i)=>x.fillText(l,W_/2,1200+i*50));
+    x.fillStyle='#8a90ad';x.font='400 26px Vazirmatn,Tahoma,sans-serif';x.fillText('تحلیل شخصیتی سرگرم‌کننده — پروژه غیررسمی طرفداری',W_/2,1440);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(!blob)throw new Error('toBlob');
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marvel-dna-'+c.id+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast(img?'کارت نتیجه ذخیره شد.':'کارت ذخیره شد (تصویر شخصیت بارگذاری نشد؛ طرح گرافیکی جایگزین شد).');
+  }catch(e){toast('ذخیره تصویر در این مرورگر ممکن نشد.');}
+  finally{btn.disabled=false;}
+}
+
+/* ---------- گالری و جزئیات ---------- */
+let lastFocus=null;
+function openModal(m){lastFocus=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';const x=m.querySelector('.x');if(x)x.focus({preventScroll:true});}
+function closeModal(m){m.hidden=true;if($('#gallery').hidden&&$('#detail').hidden)document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.closest('.modal'))));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m);}));
+const norm=s=>String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک');
+const gs={q:'',g:'all',sort:'fa'};
+function drawGallery(){
+  const list=CHARS.filter(c=>(gs.g==='all'||c.group===gs.g)&&(!gs.q||norm(c.fa+' '+c.en+' '+c.title).includes(gs.q))).sort((a,b)=>gs.sort==='fa'?a.fa.localeCompare(b.fa,'fa'):a.en.localeCompare(b.en,'en'));
+  const g=$('#gGrid');
+  g.innerHTML=list.length?list.map(c=>`<button class="gcard" data-id="${c.id}" style="--c:${c.color}"><div class="im">${picHTML(c)}</div><div class="tx"><b>${esc(c.fa.split(' — ')[0])}</b><small>${esc(c.en.split(' — ')[0])}</small><em>${GROUPS[c.group]}</em></div></button>`).join(''):'<div class="empty">شخصیتی با این مشخصات پیدا نشد.</div>';
+  observe(g,false);
+}
+function openGallery(){
+  $('#gChips').innerHTML=[['all','همه'],...Object.entries(GROUPS)].map(([k,v])=>`<button class="fchip" data-g="${k}" aria-pressed="${gs.g===k}">${v}</button>`).join('');
+  drawGallery();openModal($('#gallery'));
+}
+$('#gChips').addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;gs.g=b.dataset.g;document.querySelectorAll('.fchip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGallery();});
+let st;$('#gSearch').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>{gs.q=norm(e.target.value.trim());drawGallery();},120);});
+$('#gSort').addEventListener('change',e=>{gs.sort=e.target.value;drawGallery();});
+$('#gGrid').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(b)openDetail(b.dataset.id);});
+function openDetail(id){
+  const c=byId[id];if(!c)return;
+  const [nm]=c.fa.split(' — ');
+  $('#detailBox').innerHTML=`<button class="x" data-close aria-label="بستن">×</button>
+  <div class="dgrid" style="--c:${c.color}"><div class="dimg">${picHTML(c)}</div><div>
+    <span class="ptag" style="--c:${c.color}">${esc(c.title)}</span><h2 style="margin:8px 0 0;font-size:2rem">${esc(nm)}</h2><p class="ren">${esc(c.en)}</p>
+    <p>${esc(c.intro)}</p><p style="color:var(--mut);font-size:.9rem">گروه: ${GROUPS[c.group]}</p>
+    <div class="traits">${c.traits.map(t=>`<span class="trait">${esc(t)}</span>`).join('')}</div>
+    <h3>نقاط قوت</h3><ul class="pl">${c.pros.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <h3>چالش‌ها</h3><ul class="pl">${c.cons.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="dimbars">${DIMS.map(d=>`<div class="db"><span>${DIM_FA[d]}</span><div class="tr"><i style="width:${c.p[d]*10}%"></i></div><span>${fa(c.p[d])}</span></div>`).join('')}</div>
+    <p style="margin-top:14px"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/${encodeURIComponent(c.wiki)}">مشاهده در منبع اصلی</a></p>
+  </div></div>`;
+  $('#detailBox .x').onclick=()=>closeModal($('#detail'));
+  const d=$('#detail');openModal(d);d.scrollTop=0;observe($('#detailBox'),true);
+}
+
+/* ---------- اتصال دکمه‌ها ---------- */
+$('#startBtn').onclick=()=>startQuiz(true);
+$('#galleryBtn2').onclick=openGallery;$('#openGallery').onclick=openGallery;
+$('#logoBtn').onclick=()=>{if(state.view==='quiz'&&answeredCount()>0){toast('پاسخ‌هایت تا زمانی که صفحه را نبندی حفظ می‌شود؛ از آزمون خارج نشدی.');return;}show('landing');};
+window.MarvelDNA={state,computeResult,CHARS,QUESTIONS};
+})();
+</script>
+
+<div class="mg-overlay" id="mgOverlay" hidden>
+ <section class="mg-shell" role="dialog" aria-modal="true" aria-label="پروفایل و ارتباطات Marvel Galaxy">
+  <div class="mg-head"><div><div class="mg-brand">MARVEL <span>GALAXY</span></div><div class="mg-muted">هویت قهرمانی تو، در یک جهان شخصی</div></div><button class="btn sm" id="mgClose">بستن ×</button></div>
+  <div class="mg-tabs" role="tablist"><button class="mg-tab" data-tab="profile" aria-selected="true">پروفایل من</button><button class="mg-tab" data-tab="room" aria-selected="false">چت روم محلی</button><button class="mg-tab" data-tab="dm" aria-selected="false">پیام خصوصی</button><button class="mg-tab" data-tab="security" aria-selected="false">امنیت و داده‌ها</button></div>
+  <div id="mgContent"></div>
+ </section>
+</div>
+<script id="marvel-galaxy-social">
+(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], KEY='marvelGalaxy.v1';
+const overlay=$('#mgOverlay'),content=$('#mgContent'); let tab='profile',dmTarget='';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"profiles":[],"active":null,"rooms":[],"dms":[]}')}catch(e){return {profiles:[],active:null,rooms:[],dms:[]}}};
+let db=read(); db.active=null; // هر بار بارگذاری صفحه، پروفایل تا واردکردن رمز قفل می‌ماند const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){return false}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const active=()=>db.profiles.find(p=>p.id===db.active)||null;
+const chars=()=>window.MarvelDNA?.CHARS||[]; const groupLabels={Avengers:'Avengers / اونجرز',XMen:'X-Men / ایکس‌من',Guardians:'Guardians of the Galaxy',Thunderbolts:'Thunderbolts / تاندربولتس',FantasticFour:'Fantastic Four / چهار شگفت‌انگیز',Defenders:'Defenders / دیفندرز',Other:'مستقل / سایر'};
+const stones=[{name:'سنگ زمان',en:'Time Stone',color:'#42d392',desc:'صبر، دوراندیشی و دیدن پیامدها',keys:['ST','AN','EC']},{name:'سنگ ذهن',en:'Mind Stone',color:'#f4d35e',desc:'تحلیل، تمرکز و کنجکاوی',keys:['AN','ST','CR']},{name:'سنگ فضا',en:'Space Stone',color:'#42a5ff',desc:'استقلال، ماجراجویی و آزادی انتخاب',keys:['IN','CR','CO']},{name:'سنگ قدرت',en:'Power Stone',color:'#b084ff',desc:'اراده، شجاعت و اثرگذاری',keys:['CO','AM','LE']},{name:'سنگ واقعیت',en:'Reality Stone',color:'#ff5864',desc:'خلاقیت، انعطاف و دید متفاوت',keys:['CR','IN','HU']},{name:'سنگ روح',en:'Soul Stone',color:'#ff9d45',desc:'همدلی، وفاداری و اخلاق',keys:['EM','LO','ET']}];
+function calcStone(result){let u=result?.u||{};return stones.map(s=>({...s,score:s.keys.reduce((n,k)=>n+(Number(u[k]||0)),0)/s.keys.length})).sort((a,b)=>b.score-a.score)[0]||stones[0]}
+function calcMBTI(result){let u=result?.u||{};let letters=[(u.IN>=5.3?'I':'E'),(u.AN>=5.3?'N':'S'),(u.ET+u.EM>=10.8?'F':'T'),(u.ST+u.EC>=10.8?'J':'P')];return letters.join('')}
+function profileTemplate(){return `${db.profiles.length?`<div class="mg-card"><h3>ورود به پروفایل محلی</h3><form id="mgLogin"><div class="mg-grid"><label class="mg-field">نام کاربری<input name="handle" required autocomplete="username"></label><label class="mg-field">رمز محلی<input name="password" type="password" required autocomplete="current-password"></label></div><button class="btn primary">ورود</button></form></div>`:''}<div class="mg-card"><h3>ساخت هویت مارولی</h3><p class="mg-muted">هیچ حساب یا پیام آماده‌ای وجود ندارد. اطلاعات فقط وقتی ذخیره می‌شود که خودت فرم را تکمیل و ذخیره کنی.</p><form id="mgCreate"><div class="mg-grid"><label class="mg-field">نام نمایشی<input name="name" maxlength="28" required autocomplete="nickname" placeholder="مثلاً Peter"></label><label class="mg-field">نام کاربری<input name="handle" maxlength="20" required pattern="[A-Za-z0-9_]{3,20}" placeholder="حداقل ۳ حرف انگلیسی"></label><label class="mg-field">رمز محلی (حداقل ۸ کاراکتر)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label class="mg-field">تأیید رمز<input name="confirm" type="password" minlength="8" required autocomplete="new-password"></label><label class="mg-field">عکس پروفایل (اختیاری، URL تصویر)<input name="avatar" type="url" placeholder="https://..."></label><label class="mg-field">تیم دلخواه<select name="team"><option>هنوز مشخص نیست</option><option>Avengers / اونجرز</option><option>Thunderbolts / تاندربولتس</option><option>X-Men / ایکس‌من</option><option>Guardians of the Galaxy</option><option>Fantastic Four</option><option>مستقل</option><option>Defenders</option></select></label><label class="mg-field" style="grid-column:1/-1">بیوگرافی<textarea name="bio" maxlength="280" placeholder="درباره خودت، سبک قهرمانی و علاقه‌ات بنویس..."></textarea></label></div><p class="mg-muted">رمز به شکل هش مشتق‌شده در مرورگر نگه‌داری می‌شود؛ این قابلیت جایگزین سامانه حساب امن سروری نیست.</p><button class="btn primary" type="submit">ذخیره پروفایل</button></form></div>`}
+function renderProfile(){let p=active();if(!p){content.innerHTML=profileTemplate();$('#mgCreate').onsubmit=createProfile;const lf=$('#mgLogin');if(lf)lf.onsubmit=loginProfile;return}let c=chars().find(x=>x.id===p.characterId),stone=p.stone||'با شرکت در آزمون مشخص می‌شود',mbti=p.mbti||'با شرکت در آزمون مشخص می‌شود';content.innerHTML=`<div class="mg-card"><div class="mg-profile"><img class="mg-avatar" src="${esc(p.avatar||'')}" alt="تصویر پروفایل" onerror="this.style.display='none'"><div><h2 style="margin:0">${esc(p.name)} <span class="mg-pill">@${esc(p.handle)}</span></h2><p>${esc(p.bio||'هنوز بیوگرافی ننوشته‌ای.')}</p><span class="mg-badge">تیم: ${esc(p.team||'مستقل')}</span><span class="mg-badge">نقش: ${esc(p.role||'در انتظار آزمون')}</span><span class="mg-badge">MBTI: ${esc(mbti)}</span><span class="mg-badge">${esc(stone)}</span><p class="mg-muted">${c?'شخصیت تطبیق‌یافته: '+esc(c.fa):'برای تعیین شخصیت، سنگ و تیپ، آزمون مارولی را کامل کن.'}</p><button class="btn sm" id="mgEdit">ویرایش پروفایل</button> <button class="btn sm" id="mgLogout">خروج از این پروفایل</button> <button class="btn sm" id="mgDelete">حذف پروفایل و داده‌هایش</button></div></div></div><div class="mg-card"><h3>پروفایل قهرمانی</h3><p class="mg-muted">شخصیت آزمون، سنگ قدرت، MBTI، تیم و نقش در تیم پس از پایان آزمون محاسبه می‌شوند.</p><button class="btn primary" id="mgQuiz">شروع آزمون / به‌روزرسانی نتیجه</button></div>`;$('#mgEdit').onclick=()=>renderEdit(p);$('#mgLogout').onclick=()=>{db.active=null;save();render()};$('#mgDelete').onclick=()=>{if(confirm('پروفایل و پیام‌های مرتبط با آن از این مرورگر حذف شود؟')){db.profiles=db.profiles.filter(x=>x.id!==p.id);db.rooms=db.rooms.filter(x=>x.owner!==p.id);db.dms=db.dms.filter(x=>x.from!==p.id&&x.to!==p.id);db.active=null;save();render()}};$('#mgQuiz').onclick=()=>{close();document.querySelector('#startBtn')?.click()}}
+function renderEdit(p){content.innerHTML=`<div class="mg-card"><h3>ویرایش پروفایل</h3><form id="mgEditForm"><div class="mg-grid"><label class="mg-field">نام نمایشی<input name="name" maxlength="28" required value="${esc(p.name)}"></label><label class="mg-field">نام کاربری<input name="handle" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required value="${esc(p.handle)}"></label><label class="mg-field">عکس پروفایل<input name="avatar" type="url" value="${esc(p.avatar||'')}"></label><label class="mg-field">تیم<select name="team">${['هنوز مشخص نیست','Avengers / اونجرز','Thunderbolts / تاندربولتس','X-Men / ایکس‌من','Guardians of the Galaxy','Fantastic Four','مستقل','Defenders'].map(t=>`<option ${t===p.team?'selected':''}>${t}</option>`).join('')}</select></label><label class="mg-field" style="grid-column:1/-1">بیوگرافی<textarea name="bio" maxlength="280">${esc(p.bio||'')}</textarea></label></div><button class="btn primary">ذخیره</button></form></div>`;$('#mgEditForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);Object.assign(p,{name:f.get('name').trim(),handle:f.get('handle').trim(),avatar:f.get('avatar'),team:f.get('team'),bio:f.get('bio').trim()});if(!save())alert('فضای ذخیره‌سازی در دسترس نیست.');render()}}
+async function hashPassword(pass,salt){const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:180000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function loginProfile(e){e.preventDefault();const f=new FormData(e.target),handle=f.get('handle').trim(),pass=f.get('password'),p=db.profiles.find(x=>x.handle.toLowerCase()===handle.toLowerCase());if(!p)return alert('نام کاربری یا رمز درست نیست.');try{const got=await hashPassword(pass,p.salt);if(got!==p.hash)return alert('نام کاربری یا رمز درست نیست.');db.active=p.id;render()}catch(e){alert('ورود امن انجام نشد؛ مرورگر را به‌روز کن.')}}
+async function createProfile(e){e.preventDefault();const f=new FormData(e.target),name=f.get('name').trim(),handle=f.get('handle').trim(),pass=f.get('password');if(pass!==f.get('confirm'))return alert('تأیید رمز مطابقت ندارد.');if(db.profiles.some(p=>p.handle.toLowerCase()===handle.toLowerCase()))return alert('این نام کاربری در همین مرورگر وجود دارد.');if(!crypto?.subtle)return alert('این مرورگر از رمزنگاری لازم پشتیبانی نمی‌کند؛ از یک مرورگر به‌روز استفاده کن.');const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2),salt=crypto.randomUUID?crypto.randomUUID():id;const hash=await hashPassword(pass,salt);db.profiles.push({id,name,handle,avatar:f.get('avatar'),bio:f.get('bio').trim(),team:f.get('team'),salt,hash,created:Date.now(),characterId:null,stone:null,mbti:null,role:null});db.active=id;if(!save())alert('ذخیره‌سازی انجام نشد؛ فضای مرورگر را بررسی کن.');render()}
+function renderRoom(){const p=active();if(!p){content.innerHTML=`<div class="mg-card"><h3>چت روم محلی</h3><p>برای نوشتن پیام، ابتدا پروفایل بساز.</p><button class="btn primary" id="mgGoProfile">ساخت پروفایل</button></div>`;$('#mgGoProfile').onclick=()=>setTab('profile');return}content.innerHTML=`<div class="mg-card"><h3>چت روم این مرورگر</h3><p class="mg-muted">پیام‌ها فقط روی همین دستگاه/مرورگر ذخیره می‌شوند و به کاربران دیگر اینترنتی نمی‌رسند.</p><div class="mg-messages" id="mgRoomMsgs"></div><form class="mg-chatrow" id="mgRoomForm"><input class="mg-chat-input" name="msg" maxlength="600" placeholder="پیام بنویس..." required autocomplete="off"><button class="btn primary">ارسال</button></form></div>`;drawMsgs('#mgRoomMsgs',db.rooms);$('#mgRoomForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),msg=f.get('msg').trim();if(!msg)return;db.rooms.push({id:Date.now()+Math.random(),owner:p.id,name:p.name,text:msg,time:Date.now()});db.rooms=db.rooms.slice(-200);save();e.target.reset();drawMsgs('#mgRoomMsgs',db.rooms)}}
+function drawMsgs(sel,list){const el=$(sel);if(!el)return;el.innerHTML=list.length?list.map(m=>`<div class="mg-msg ${m.owner===db.active||m.from===db.active?'mine':''}"><b>${esc(m.name||db.profiles.find(p=>p.id===m.from)?.name||'کاربر')}</b><div>${esc(m.text)}</div><small>${new Date(m.time).toLocaleString('fa-IR')}</small></div>`).join(''):'<p class="mg-muted">هنوز پیامی وجود ندارد.</p>';el.scrollTop=el.scrollHeight}
+function renderDM(){const p=active();if(!p){content.innerHTML='<div class="mg-card">برای پیام خصوصی ابتدا پروفایل بساز.</div>';return}let others=db.profiles.filter(x=>x.id!==p.id);content.innerHTML=`<div class="mg-card"><h3>پیام خصوصی محلی</h3><p class="mg-muted">فقط پروفایل‌هایی که در همین مرورگر ساخته شده‌اند نمایش داده می‌شوند؛ این پیام‌رسان آنلاین نیست.</p><div id="mgUsers">${others.length?others.map(u=>`<div class="mg-user"><span><b>${esc(u.name)}</b><small class="mg-muted"> · @${esc(u.handle)}</small></span><button class="btn sm" data-dm="${esc(u.id)}">گفت‌وگو</button></div>`).join(''):'<p class="mg-muted">هنوز پروفایل دیگری در این مرورگر وجود ندارد.</p>'}</div><div id="mgDMChat" style="margin-top:16px"></div></div>`;$$('[data-dm]').forEach(b=>b.onclick=()=>{dmTarget=b.dataset.dm;drawDM()});if(dmTarget&&others.some(x=>x.id===dmTarget))drawDM()}
+function drawDM(){const p=active(),target=db.profiles.find(x=>x.id===dmTarget);if(!p||!target)return;let list=db.dms.filter(m=>(m.from===p.id&&m.to===target.id)||(m.from===target.id&&m.to===p.id));$('#mgDMChat').innerHTML=`<h3>گفت‌وگو با ${esc(target.name)}</h3><div class="mg-messages" id="mgDMMsgs"></div><form class="mg-chatrow" id="mgDMForm"><input class="mg-chat-input" name="msg" maxlength="600" required placeholder="پیام خصوصی..." autocomplete="off"><button class="btn primary">ارسال</button></form>`;drawMsgs('#mgDMMsgs',list);$('#mgDMForm').onsubmit=e=>{e.preventDefault();let msg=new FormData(e.target).get('msg').trim();if(!msg)return;db.dms.push({from:p.id,to:target.id,name:p.name,text:msg,time:Date.now()});db.dms=db.dms.slice(-400);save();e.target.reset();drawDM()}}
+function renderSecurity(){content.innerHTML=`<div class="mg-card"><h3>امنیت و حریم خصوصی</h3><ul><li>پروفایل و پیام‌ها فقط در LocalStorage همین مرورگر می‌مانند.</li><li>هیچ داده‌ای از قبل در این نسخه ساخته یا وارد نشده است.</li><li>رمز محلی با PBKDF2/SHA-256 و salt تصادفی هش می‌شود؛ رمز خام ذخیره نمی‌شود.</li><li>این قفل، رمزنگاری پایگاه داده یا امنیت در برابر کسی که به دستگاه/DevTools دسترسی دارد نیست.</li><li>پاک‌کردن داده‌های سایت، پروفایل‌ها و پیام‌های محلی را حذف می‌کند.</li><li>برای حساب واقعی، چت آنلاین، مدیریت دسترسی و امنیت قابل اتکا، سرور، احراز هویت و پایگاه داده امن لازم است.</li></ul><button class="btn" id="mgExport">خروجی پشتیبان JSON</button> <button class="btn" id="mgClear">پاک‌کردن همه داده‌های Marvel Galaxy</button><p class="mg-muted mg-danger">دکمه پاک‌کردن همه داده‌ها برگشت‌پذیر نیست.</p></div>`;$('#mgExport').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marvel-galaxy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('#mgClear').onclick=()=>{if(confirm('تمام پروفایل‌ها و پیام‌های محلی حذف شوند؟')){localStorage.removeItem(KEY);db=read();dmTarget='';render()}}}
+function setTab(t){tab=t;$$('.mg-tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));render()}
+function render(){if(tab==='profile')renderProfile();else if(tab==='room')renderRoom();else if(tab==='dm')renderDM();else renderSecurity()}
+function open(){overlay.hidden=false;document.body.style.overflow='hidden';render()};function close(){overlay.hidden=true;document.body.style.overflow=''}
+$('#profileOpen').onclick=open;$('#profileOpenHero').onclick=open;$('#mgClose').onclick=close;overlay.addEventListener('click',e=>{if(e.target===overlay)close()});$$('.mg-tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+// After an existing quiz result, attach stone + MBTI + team role to the currently selected profile.
+const resultEl=$('#resBody');if(resultEl){new MutationObserver(()=>{const state=window.MarvelDNA?.state;if(!state?.result)return;const p=active();const r=state.result,c=r.top?.c;if(!c)return;const stone=calcStone(r),mbti=calcMBTI(r);const roles={'Avengers':'استراتژیست / عضو تیم اونجرز','XMen':'عضو و متحد ایکس‌من','Guardians':'عضو تیم نگهبانان کهکشان','Thunderbolts':'عضو تاندربولتس','FantasticFour':'عضو چهار شگفت‌انگیز','Defenders':'محافظ مستقل شهری','Other':'قهرمان مستقل'};const role=roles[c.group]||'قهرمان مستقل';if(p){p.characterId=c.id;p.stone=stone.name;p.mbti=mbti;p.role=role;if(!p.team||p.team==='هنوز مشخص نیست')p.team=groupLabels[c.group]||c.group;save()}if(!resultEl.querySelector('.mg-result-extra')){const d=document.createElement('div');d.className='mg-result-extra';d.innerHTML=`<h3>هویت تو در MARVEL GALAXY</h3><p>💎 سنگ اینفینیتی تو: <b>${esc(stone.name)}</b> — ${esc(stone.desc)}</p><p>🧠 تیپ شخصیتی تخمینی: <b>${esc(mbti)}</b> <span class="mg-muted">(برآورد سرگرم‌کننده از پاسخ‌ها، نه آزمون رسمی MBTI)</span></p><p>🛡️ تیم: <b>${esc(groupLabels[c.group]||c.group)}</b> · نقش پیشنهادی: <b>${esc(role)}</b></p><p class="mg-muted">${p?'نتیجه به پروفایل محلی‌ات متصل شد.':'برای نگه‌داری این نتیجه در پروفایل، پیش از آزمون یک پروفایل محلی بساز.'}</p></div>`;resultEl.appendChild(d)}}).observe(resultEl,{childList:true,subtree:true})}
+})();
+</script>
+
+</body>
+</html>
